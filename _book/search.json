@@ -1,0 +1,542 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "TÚNEAME MI ÁRBOL",
+    "section": "",
+    "text": "📦 Paquetería necesaria en R\nEste taller se imparte por parte de la UniSSE en el marco del Simposio de Estudiantes 2025, organizado por el Instituto de Biología de la UNAM 🎓🌿.\nEl taller está dirigido a personas interesadas en la visualización y personalización de árboles filogenéticos en R. A lo largo de la sesión se revisarán los fundamentos de los árboles evolutivos 🌱, los formatos más utilizados 📂 y las principales herramientas para manipular y enriquecer su representación gráfica.\nCon el apoyo de paquetes como ggtree, ape 🐒 y treeio, las y los participantes aprenderán a:\n💻 Requisitos:\nEs necesario contar con conocimientos básicos de R y tener instalado R y RStudio en su computadora para seguir las prácticas.\nAntes de comenzar, asegúrate de tener instalados los siguientes paquetes:\nY desde Bioconductor para ggtree y treeio:",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>TÚNEAME MI ÁRBOL</span>"
+    ]
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site\n\n1 + 1\n\n[1] 2",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>About</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#introducción",
+    "href": "index.html#introducción",
+    "title": "TÚNEAME MI ÁRBOL",
+    "section": "",
+    "text": "📖 Leer, manipular y explorar árboles filogenéticos.\n🔗 Integrar datos asociados a los taxa para enriquecer la visualización.\n🎨 Personalizar estilos, colores, etiquetas y escalas evolutivas.\n📤 Exportar y compartir gráficos de alta calidad para presentaciones y publicaciones.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>TÚNEAME MI ÁRBOL</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#paquetería-necesaria-en-r",
+    "href": "index.html#paquetería-necesaria-en-r",
+    "title": "TÚNEAME MI ÁRBOL",
+    "section": "",
+    "text": "install.packages(c(\"tidyverse\", \"ape\", \"phytools\", \"patchwork\"))\n\nif (!require(\"BiocManager\", quietly = TRUE))\n    install.packages(\"BiocManager\")\n\nBiocManager::install(c(\"ggtree\", \"treeio\"))",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>TÚNEAME MI ÁRBOL</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/intro.html",
+    "href": "chapters/intro.html",
+    "title": "Introducción",
+    "section": "",
+    "text": "¿Qué es un árbol filogenético?\nUn árbol filogenético es una representación gráfica que describe las relaciones evolutivas entre un conjunto de organismos o secuencias, basada en datos moleculares, morfológicos o en ambos.\n🔎 Importante:",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/intro.html#fundamentos",
+    "href": "chapters/intro.html#fundamentos",
+    "title": "Introducción",
+    "section": "",
+    "text": "¿Qué es un árbol filogenético?\nUn árbol filogenético es una representación gráfica que describe las relaciones evolutivas entre un conjunto de organismos o secuencias, basada en datos moleculares, morfológicos o en ambos.\n🔎 Importante:\n\nEs un modelo de hipótesis → no representa la verdad absoluta, sino una inferencia construida a partir de datos y métodos analíticos.\n\n\n\n🌿 ¿Qué representan los árboles filogenéticos?\n\n🔗 Relaciones evolutivas: cómo están relacionadas las especies entre sí.\n📏 Distancia genética: medida de cambio evolutivo (por ejemplo, el número de sustituciones por sitio).\n⏳ Tiempo evolutivo: en el caso de árboles ultramétricos.\n🌳 Eventos de especiación: reflejados en los nodos internos.\n\n\n\n🧩 Componentes del árbol\n\n🌳 Raíz: nodo que representa el ancestro común más antiguo.\n🔘 Nodo: punto donde se bifurca el árbol, representando un ancestro común hipotético.\n🏷️ Terminal (tip): representa una especie, gen o secuencia observada.\n➖ Rama: línea que conecta nodos; puede estar escalada según distancia genética o tiempo.\n📏 Escala: barra de referencia que indica cuánto equivale una unidad de longitud de rama.\n\nEn árboles de distancia genética, suele representar el número de sustituciones por sitio.\nEn árboles ultramétricos, la escala corresponde a tiempo evolutivo (millones de años, por ejemplo).",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/intro.html#tipos-de-árboles-filogenéticos",
+    "href": "chapters/intro.html#tipos-de-árboles-filogenéticos",
+    "title": "Introducción",
+    "section": "🌲 Tipos de árboles filogenéticos",
+    "text": "🌲 Tipos de árboles filogenéticos\n🌳 Enraizado\nCuenta con una raíz que marca el ancestro común más antiguo y define la dirección del tiempo evolutivo.\n🌿 No enraizado\nMuestra las relaciones entre los taxa, pero no indica la dirección temporal de la evolución.\n\n\n\n\n\n⏳ Ultramétrico\nTodos los terminales están a la misma distancia de la raíz. Este tipo de árbol se obtiene, por ejemplo, al aplicar relojes moleculares para estimar tiempos de divergencia.\n\n\n\n\n\n📏 Escalado por distancia\nLa longitud de las ramas es proporcional a la cantidad de cambio evolutivo, como el número de sustituciones por sitio en secuencias moleculares.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/intro.html#qué-es-un-árbol-filogenético",
+    "href": "chapters/intro.html#qué-es-un-árbol-filogenético",
+    "title": "Introducción",
+    "section": "",
+    "text": "Es un modelo de hipótesis → no representa la verdad absoluta, sino una inferencia construida a partir de datos y métodos analíticos.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/intro.html#qué-representan-los-árboles-filogenéticos",
+    "href": "chapters/intro.html#qué-representan-los-árboles-filogenéticos",
+    "title": "Introducción",
+    "section": "🌿 ¿Qué representan los árboles filogenéticos?",
+    "text": "🌿 ¿Qué representan los árboles filogenéticos?\n\n🔗 Relaciones evolutivas: cómo están relacionadas las especies entre sí.\n📏 Distancia genética: medida de cambio evolutivo (por ejemplo, el número de sustituciones por sitio).\n⏳ Tiempo evolutivo: en el caso de árboles ultramétricos.\n🌳 Eventos de especiación: reflejados en los nodos internos.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/intro.html#componentes-del-árbol",
+    "href": "chapters/intro.html#componentes-del-árbol",
+    "title": "Introducción",
+    "section": "🧩 Componentes del árbol",
+    "text": "🧩 Componentes del árbol\n\n🌳 Raíz: nodo que representa el ancestro común más antiguo.\n🔘 Nodo: punto donde se bifurca el árbol, representando un ancestro común hipotético.\n🏷️ Terminal (tip): representa una especie, gen o secuencia observada.\n➖ Rama: línea que conecta nodos; puede estar escalada según distancia genética o tiempo.\n📏 Escala: barra de referencia que indica cuánto equivale una unidad de longitud de rama.\n\nEn árboles de distancia genética, suele representar el número de sustituciones por sitio.\nEn árboles ultramétricos, la escala corresponde a tiempo evolutivo (millones de años, por ejemplo).",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/intro.html#tipos-de-métodos-para-construir-árboles",
+    "href": "chapters/intro.html#tipos-de-métodos-para-construir-árboles",
+    "title": "Introducción",
+    "section": "🧪 Tipos de métodos para construir árboles",
+    "text": "🧪 Tipos de métodos para construir árboles\n\n🧩 A) Métodos basados en distancias\nCalculan una matriz de distancias genéticas y construyen un árbol que mejor las represente.\n\n📊 Ejemplos: Neighbor-Joining (NJ), UPGMA.\n💻 Programas: MEGA, PHYLIP.\n\n\n\n🪶 B) Métodos de parsimonia\nBuscan el árbol que minimiza el número total de cambios evolutivos.\n\n⚡ Más simples y rápidos, pero pueden ser inconsistentes cuando los datos tienen alta homoplasia.\n💻 Programas: PAUP*, TNT, MEGA.\n\n\n\n🎲 C) Métodos probabilísticos\n\n🔹 Máxima Verosimilitud (ML)\nEncuentra el árbol que maximiza la probabilidad de observar los datos bajo un modelo de evolución.\n\n💻 Programas: IQ-TREE, RAxML, PhyML.\n\n\n\n🔹 Inferencia Bayesiana\nEstima la probabilidad de los árboles dado los datos y un modelo de evolución, usando MCMC para explorar el espacio de árboles.\n\n💻 Programas: MrBayes, BEAST, RevBayes.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/intro.html#formatos-y-salidas-de-programas-de-filogenia",
+    "href": "chapters/intro.html#formatos-y-salidas-de-programas-de-filogenia",
+    "title": "Introducción",
+    "section": "📂 Formatos y salidas de programas de filogenia",
+    "text": "📂 Formatos y salidas de programas de filogenia\n\n\n\n\n\n\n\n\n\n\nPrograma\nExtensión típica\nFormato\nÁrbol ultramétrico\nComentarios\n\n\n\n\nRAxML / RAxML-NG\n.tree, .tre, .bestTree\nNewick\n❌ No (por defecto)\nIncluye longitudes de rama en sustituciones por sitio; usa ML.\n\n\nMrBayes\n.t, .tre\nNexus\n❌ No (a menos que se use reloj molecular)\nGuarda múltiples árboles de la cadena MCMC; puede exportar a Newick.\n\n\nIQ-TREE\n.treefile\nNewick\n❌ No (por defecto)\nArchivo principal con longitudes de rama y soporte de nodos.\n\n\nBEAST\n.trees\nNexus o Newick\n✅ Sí (por defecto)\nProduce árboles calibrados en tiempo; requiere reloj molecular.\n\n\nRevBayes\n.trees, .tree\nNexus o Newick\n⚖️ Depende del modelo\nMuy flexible; formato definido por el usuario.\n\n\nPAUP*\n.tre\nNexus o Newick\n⚖️ Depende del análisis\nCompatible con parsimonia, ML y distancias.\n\n\nMEGA\n.nwk, .meg\nNewick o interno\n⚖️ Depende del análisis\nInterfaz gráfica; exporta fácilmente a Newick.\n\n\nPHYLIP\n.tree, .tre\nNewick\n⚖️ Depende del programa interno\nSalida muy básica; normalmente Newick sin etiquetas complejas.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/intro.html#formatos-y-salidas-de-programas",
+    "href": "chapters/intro.html#formatos-y-salidas-de-programas",
+    "title": "Introducción",
+    "section": "📂 Formatos y salidas de programas",
+    "text": "📂 Formatos y salidas de programas\n\n\n\n\n\n\n\n\n\n\nPrograma\nExtensión típica\nFormato\nÁrbol ultramétrico\nComentarios\n\n\n\n\nRAxML / RAxML-NG\n.tree, .tre, .bestTree\nNewick\n❌ No (por defecto)\nIncluye longitudes de rama en sustituciones por sitio; usa ML.\n\n\nMrBayes\n.t, .tre\nNexus\n❌ No (a menos que se use reloj molecular)\nGuarda múltiples árboles de la cadena MCMC; puede exportar a Newick.\n\n\nIQ-TREE\n.treefile\nNewick\n❌ No (por defecto)\nArchivo principal con longitudes de rama y soporte de nodos.\n\n\nBEAST\n.trees\nNexus o Newick\n✅ Sí (por defecto)\nProduce árboles calibrados en tiempo; requiere reloj molecular.\n\n\nRevBayes\n.trees, .tree\nNexus o Newick\n⚖️ Depende del modelo\nMuy flexible; formato definido por el usuario.\n\n\nPAUP*\n.tre\nNexus o Newick\n⚖️ Depende del análisis\nCompatible con parsimonia, ML y distancias.\n\n\nMEGA\n.nwk, .meg\nNewick\n⚖️ Depende del análisis\nInterfaz gráfica; exporta fácilmente a Newick.\n\n\nPHYLIP\n.tree, .tre\nNewick\n⚖️ Depende del programa interno\nSalida muy básica; normalmente Newick sin etiquetas complejas.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/intro.html#formatos-de-árboles-filogenéticos",
+    "href": "chapters/intro.html#formatos-de-árboles-filogenéticos",
+    "title": "Introducción",
+    "section": "📑 Formatos de árboles filogenéticos",
+    "text": "📑 Formatos de árboles filogenéticos\nExisten varios formatos para almacenar árboles, pero los más comunes son Newick y Nexus. Casi todos los programas utilizan alguno de estos dos, aunque con diferentes extensiones de archivo (.tree, .tre, .t, .treefile, etc.).\n\n🌿 Newick\nEl formato más utilizado y universal. Es simple y compacto:\n((A:0.1,B:0.2):0.3,C:0.4); \n🔹 Características:\n\nUsa paréntesis ( ) para representar la topología (quién es hermana de quién).\nLas longitudes de rama se indican con :valor.\nSiempre termina con ;.\nPuede incluir información extra como soporte o probabilidades en etiquetas o comentarios.\n\n🔹 Ejemplos de anotaciones:\n\nSoporte como etiqueta clásica:\n(A,B)90:0.05; \nSoporte como metadato explícito:\n(A,B)[&pp=0.98]:0.05; \n\n\n\n📦 Nexus\nEl formato más flexible, usado sobre todo en análisis bayesianos y programas que requieren guardar metadatos.\nEjemplo mínimo:\n#NEXUS Begin trees;    Tree myTree = ((A:0.1,B:0.2):0.3,C:0.4); End; \n🔹 Características:\n\nComienza con #NEXUS.\nOrganiza la información en bloques (Begin … End;).\nPermite guardar múltiples árboles en un mismo archivo.\nPuede incluir particiones, modelos de evolución, soporte, tiempos, HPD, etc.\n\n👉 Programas que generan Nexus por defecto: MrBayes, BEAST, RevBayes, PAUP* (aunque pueden exportar también en Newick).",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/intro.html#formato-newick-y-nexus",
+    "href": "chapters/intro.html#formato-newick-y-nexus",
+    "title": "Introducción",
+    "section": "📑 Formato Newick y Nexus",
+    "text": "📑 Formato Newick y Nexus\nExisten varios formatos para almacenar árboles, pero los más comunes son Newick y Nexus. Casi todos los programas utilizan alguno de estos dos, aunque con diferentes extensiones de archivo (.tree, .tre, .t, .treefile, etc.).\n\n🌿 Newick\nEl formato más utilizado y universal. Es simple y compacto:\n((A:0.1,B:0.2):0.3,C:0.4); \n🔹 Características:\n\nUsa paréntesis ( ) para representar la topología (quién es hermana de quién).\nLas longitudes de rama se indican con :valor.\nSiempre termina con ;.\nPuede incluir información extra como soporte o probabilidades en etiquetas o comentarios.\n\n🔹 Ejemplos de anotaciones:\n\nSoporte como etiqueta clásica:\n(A,B)90:0.05; \nSoporte como metadato explícito:\n(A,B)[&pp=0.98]:0.05; \n\n\n\n📦 Nexus\nEl formato más flexible, usado sobre todo en análisis bayesianos y programas que requieren guardar metadatos.\nEjemplo mínimo:\n#NEXUS Begin trees;    Tree myTree = ((A:0.1,B:0.2):0.3,C:0.4); End; \n🔹 Características:\n\nComienza con #NEXUS.\nOrganiza la información en bloques (Begin … End;).\nPermite guardar múltiples árboles en un mismo archivo.\nPuede incluir particiones, modelos de evolución, soporte, tiempos, HPD, etc.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/intro.html#formato-newick-cómo-leerlo-y-escribirlo",
+    "href": "chapters/intro.html#formato-newick-cómo-leerlo-y-escribirlo",
+    "title": "Introducción",
+    "section": "🌿 Formato Newick: cómo leerlo y escribirlo",
+    "text": "🌿 Formato Newick: cómo leerlo y escribirlo\nEl formato Newick es el estándar más extendido para representar árboles filogenéticos en texto plano. Es compacto, portable y lo admiten prácticamente todos los programas.\n\n📏 Reglas de sintaxis esenciales en Newick\n\nParéntesis = clados\nCada par de paréntesis define un clado.\n👉 Ejemplo:\n(A,B)\nSignifica que A y B son hermanas.\nComas = separación de taxones o clados\nLos elementos dentro de un mismo nivel se separan con comas.\n👉 Ejemplo:\n((A,B),C)\n\nAquí C es hermana del clado (A,B).\n\nLongitudes de rama = :valor\nLas longitudes (ej. sustituciones por sitio) se colocan después de cada taxón o nodo.\n👉 Ejemplo:\n(A:0.1,B:0.2):0.05\nA → rama de longitud 0.1\nB → rama de longitud 0.2\nNodo interno (A,B) → rama de longitud 0.05\nTodo árbol termina con\n👉 Ejemplo:\n((A,B),C);\nSoportes en nodos internos\n👉 Ejemplo:\n(A,B)90:0.05\n\n💡 Los soportes (90, 85) se colocan después del ) del clado y antes de :longitud de la rama interna de ese clado.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/intro.html#ejercicios-propuestos",
+    "href": "chapters/intro.html#ejercicios-propuestos",
+    "title": "Introducción",
+    "section": "🧩 Ejercicios propuestos",
+    "text": "🧩 Ejercicios propuestos\n\nEjercicio 1 — Topología básica en Newick\nInstrucciones:\n\nDibuja un árbol enraizado con 4 taxones: A, B, C, D, donde:\n\nA y B son clados hermanos.\nC es hermana de (A,B).\nD es el outgroup.\n\nEscribe el árbol en Newick sin longitudes.\nAhora añade longitudes al formato Newick y dibuja el árbol con longitudes:\n\nA: 0.10, B: 0.15, C: 0.20, D: 0.30\nRamas internas: (A,B) → 0.05; ((A,B),C) → 0.20\n\nAhora añade soporte bootstrap al formato Newick y añade los soportes al árbol:\n\nNodo A–B: 90\nNodo (A,B)–C: 85\nRaíz: 100",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/intro.html#ejercicio-topología-básica-en-newick",
+    "href": "chapters/intro.html#ejercicio-topología-básica-en-newick",
+    "title": "Introducción",
+    "section": "🧩 Ejercicio: Topología básica en Newick",
+    "text": "🧩 Ejercicio: Topología básica en Newick\nInstrucciones:\n\nDibuja un árbol enraizado con 4 taxones: A, B, C, D, donde:\n\nA y B son clados hermanos.\nC es hermana de (A,B).\nD es el outgroup.\n\nEscribe el árbol en Newick sin longitudes.\nAhora añade longitudes al formato Newick y dibuja el árbol con longitudes:\n\nA: 0.10, B: 0.15, C: 0.20, D: 0.30\nRamas internas: (A,B) → 0.05; ((A,B),C) → 0.20\n\nAhora añade soporte bootstrap al formato Newick y añade los soportes al árbol:\n\nNodo A–B: 90\nNodo (A,B)–C: 85\nRaíz: 100",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ggtree_intro.html",
+    "href": "chapters/ggtree_intro.html",
+    "title": "Tidyverse, ggplot2 y ggtree",
+    "section": "",
+    "text": "Tidyverse es una colección de paquetes en R diseñados para trabajar de manera coherente con datos, usando una misma filosofía y sintaxis basada en tuberías (%&gt;%).\nPrincipales paquetes:\n\ndplyr → manipulación de datos (filtrar, resumir, seleccionar).\ntidyr → transformar tablas entre formatos anchos/largos.\nreadr → lectura y escritura de archivos de texto.\nggplot2 → visualización de datos.\n\n💡 En este curso, tidyverse será la base para preparar y organizar datos que luego vincularemos a árboles filogenéticos.\n\n\n\n\n\n\nggplot2 propone que toda visualización se construye combinando capas (al estilo Illustrator/Photoshop).\nLas 7 capas de la gramática de gráficos son:\n\nDatos → la información a graficar.\nEstéticas (aes) → cómo se asignan variables a ejes, colores, tamaños.\nGeometrías (geoms) → el tipo de objeto gráfico (puntos, líneas, barras).\nFacetas → división en subgráficas.\nEstadísticas → resúmenes y transformaciones (conteos, regresiones).\nCoordenadas → el espacio de representación (cartesiano, polar, mapas).\nTemas → elementos no ligados a datos (fuentes, colores de fondo, márgenes).\n\nggplot(data = df, aes(x = var1, y = var2)) +   # Datos + Estéticas\n  geom_point() +                               # Geometría\n  facet_wrap(~grupo) +                         # Facetas\n  stat_smooth(method = \"lm\") +                 # Estadísticas\n  coord_cartesian(xlim = c(0, 10)) +           # Coordenadas\n  theme_minimal()                              # Tema\n📌 Orden de las capas: lo que se escribe al final en el código se dibuja encima.\nEjemplo:\n\ngeom_line() + geom_point() → puntos encima de la línea.\ngeom_point() + geom_line() → línea encima de los puntos.\n\n\nlibrary(ggplot2)\n\n# Datos de ejemplo\ndf &lt;- data.frame(\n  x = 1:10,\n  y = c(2, 5, 3, 8, 6, 9, 11, 12, 10, 13)\n)\n\n# Caso 1: línea primero, puntos después (puntos arriba de la línea)\np1 &lt;- ggplot(df, aes(x, y)) +\n  geom_line(color = \"steelblue\", linewidth = 1.2) +\n  geom_point(color = \"red\", size = 3) +\n  ggtitle(\"Orden: geom_line() + geom_point()\") +\n  theme_minimal()\n\n# Caso 2: puntos primero, línea después (línea arriba de los puntos)\np2 &lt;- ggplot(df, aes(x, y)) +\n  geom_point(color = \"red\", size = 3) +\n  geom_line(color = \"steelblue\", linewidth = 1.2) +\n  ggtitle(\"Orden: geom_point() + geom_line()\") +\n  theme_minimal()\n\n# Mostrar ambos gráficos lado a lado\nlibrary(patchwork)\np1 + p2\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nggtree es una extensión de ggplot2 pensada para trabajar con árboles filogenéticos.\n\nUsa la misma lógica de capas geométricas (geom_tiplab, geom_nodepoint, etc.).\nPermite anotar los árboles con soportes, etiquetas y colores.\nIntegra metadatos con %&lt;+%, lo que facilita pintar tips según información externa.\nConvierte árboles en tibbles gracias a treeio y tidytree, lo que permite manipularlos como tablas.\n\n📌 Con ggtree puedes:\n\nCombinar filogenias con datos ecológicos, geográficos o genómicos.\nExplorar y comunicar análisis filogenéticos de forma clara.\nCrear figuras publicables totalmente personalizables.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tidyverse, ggplot2 y ggtree</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ggtree_intro.html#qué-es-un-árbol-filogenético",
+    "href": "chapters/ggtree_intro.html#qué-es-un-árbol-filogenético",
+    "title": "Introducción",
+    "section": "",
+    "text": "Es un modelo de hipótesis → no representa la verdad absoluta, sino una inferencia construida a partir de datos y métodos analíticos.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ggtree_intro.html#qué-representan-los-árboles-filogenéticos",
+    "href": "chapters/ggtree_intro.html#qué-representan-los-árboles-filogenéticos",
+    "title": "Introducción",
+    "section": "🌿 ¿Qué representan los árboles filogenéticos?",
+    "text": "🌿 ¿Qué representan los árboles filogenéticos?\n\n🔗 Relaciones evolutivas: cómo están relacionadas las especies entre sí.\n📏 Distancia genética: medida de cambio evolutivo (por ejemplo, el número de sustituciones por sitio).\n⏳ Tiempo evolutivo: en el caso de árboles ultramétricos.\n🌳 Eventos de especiación: reflejados en los nodos internos.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ggtree_intro.html#componentes-del-árbol",
+    "href": "chapters/ggtree_intro.html#componentes-del-árbol",
+    "title": "Introducción",
+    "section": "🧩 Componentes del árbol",
+    "text": "🧩 Componentes del árbol\n\n🌳 Raíz: nodo que representa el ancestro común más antiguo.\n🔘 Nodo: punto donde se bifurca el árbol, representando un ancestro común hipotético.\n🏷️ Terminal (tip): representa una especie, gen o secuencia observada.\n➖ Rama: línea que conecta nodos; puede estar escalada según distancia genética o tiempo.\n📏 Escala: barra de referencia que indica cuánto equivale una unidad de longitud de rama.\n\nEn árboles de distancia genética, suele representar el número de sustituciones por sitio.\nEn árboles ultramétricos, la escala corresponde a tiempo evolutivo (millones de años, por ejemplo).",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ggtree_intro.html#tipos-de-árboles-filogenéticos",
+    "href": "chapters/ggtree_intro.html#tipos-de-árboles-filogenéticos",
+    "title": "Introducción",
+    "section": "🌲 Tipos de árboles filogenéticos",
+    "text": "🌲 Tipos de árboles filogenéticos\n🌳 Enraizado\nCuenta con una raíz que marca el ancestro común más antiguo y define la dirección del tiempo evolutivo.\n🌿 No enraizado\nMuestra las relaciones entre los taxa, pero no indica la dirección temporal de la evolución.\n\n\n\n\n\n⏳ Ultramétrico\nTodos los terminales están a la misma distancia de la raíz. Este tipo de árbol se obtiene, por ejemplo, al aplicar relojes moleculares para estimar tiempos de divergencia.\n\n\n\n\n\n📏 Escalado por distancia\nLa longitud de las ramas es proporcional a la cantidad de cambio evolutivo, como el número de sustituciones por sitio en secuencias moleculares.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ggtree_intro.html#tipos-de-métodos-para-construir-árboles",
+    "href": "chapters/ggtree_intro.html#tipos-de-métodos-para-construir-árboles",
+    "title": "Introducción",
+    "section": "🧪 Tipos de métodos para construir árboles",
+    "text": "🧪 Tipos de métodos para construir árboles\n\n🧩 A) Métodos basados en distancias\nCalculan una matriz de distancias genéticas y construyen un árbol que mejor las represente.\n\n📊 Ejemplos: Neighbor-Joining (NJ), UPGMA.\n💻 Programas: MEGA, PHYLIP.\n\n\n\n🪶 B) Métodos de parsimonia\nBuscan el árbol que minimiza el número total de cambios evolutivos.\n\n⚡ Más simples y rápidos, pero pueden ser inconsistentes cuando los datos tienen alta homoplasia.\n💻 Programas: PAUP*, TNT, MEGA.\n\n\n\n🎲 C) Métodos probabilísticos\n\n🔹 Máxima Verosimilitud (ML)\nEncuentra el árbol que maximiza la probabilidad de observar los datos bajo un modelo de evolución.\n\n💻 Programas: IQ-TREE, RAxML, PhyML.\n\n\n\n🔹 Inferencia Bayesiana\nEstima la probabilidad de los árboles dado los datos y un modelo de evolución, usando MCMC para explorar el espacio de árboles.\n\n💻 Programas: MrBayes, BEAST, RevBayes.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ggtree_intro.html#formatos-y-salidas-de-programas",
+    "href": "chapters/ggtree_intro.html#formatos-y-salidas-de-programas",
+    "title": "Introducción",
+    "section": "📂 Formatos y salidas de programas",
+    "text": "📂 Formatos y salidas de programas\n\n\n\n\n\n\n\n\n\n\nPrograma\nExtensión típica\nFormato\nÁrbol ultramétrico\nComentarios\n\n\n\n\nRAxML / RAxML-NG\n.tree, .tre, .bestTree\nNewick\n❌ No (por defecto)\nIncluye longitudes de rama en sustituciones por sitio; usa ML.\n\n\nMrBayes\n.t, .tre\nNexus\n❌ No (a menos que se use reloj molecular)\nGuarda múltiples árboles de la cadena MCMC; puede exportar a Newick.\n\n\nIQ-TREE\n.treefile\nNewick\n❌ No (por defecto)\nArchivo principal con longitudes de rama y soporte de nodos.\n\n\nBEAST\n.trees\nNexus o Newick\n✅ Sí (por defecto)\nProduce árboles calibrados en tiempo; requiere reloj molecular.\n\n\nRevBayes\n.trees, .tree\nNexus o Newick\n⚖️ Depende del modelo\nMuy flexible; formato definido por el usuario.\n\n\nPAUP*\n.tre\nNexus o Newick\n⚖️ Depende del análisis\nCompatible con parsimonia, ML y distancias.\n\n\nMEGA\n.nwk, .meg\nNewick\n⚖️ Depende del análisis\nInterfaz gráfica; exporta fácilmente a Newick.\n\n\nPHYLIP\n.tree, .tre\nNewick\n⚖️ Depende del programa interno\nSalida muy básica; normalmente Newick sin etiquetas complejas.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ggtree_intro.html#formato-newick-y-nexus",
+    "href": "chapters/ggtree_intro.html#formato-newick-y-nexus",
+    "title": "Introducción",
+    "section": "📑 Formato Newick y Nexus",
+    "text": "📑 Formato Newick y Nexus\nExisten varios formatos para almacenar árboles, pero los más comunes son Newick y Nexus. Casi todos los programas utilizan alguno de estos dos, aunque con diferentes extensiones de archivo (.tree, .tre, .t, .treefile, etc.).\n\n🌿 Newick\nEl formato más utilizado y universal. Es simple y compacto:\n((A:0.1,B:0.2):0.3,C:0.4); \n🔹 Características:\n\nUsa paréntesis ( ) para representar la topología (quién es hermana de quién).\nLas longitudes de rama se indican con :valor.\nSiempre termina con ;.\nPuede incluir información extra como soporte o probabilidades en etiquetas o comentarios.\n\n🔹 Ejemplos de anotaciones:\n\nSoporte como etiqueta clásica:\n(A,B)90:0.05; \nSoporte como metadato explícito:\n(A,B)[&pp=0.98]:0.05; \n\n\n\n📦 Nexus\nEl formato más flexible, usado sobre todo en análisis bayesianos y programas que requieren guardar metadatos.\nEjemplo mínimo:\n#NEXUS Begin trees;    Tree myTree = ((A:0.1,B:0.2):0.3,C:0.4); End; \n🔹 Características:\n\nComienza con #NEXUS.\nOrganiza la información en bloques (Begin … End;).\nPermite guardar múltiples árboles en un mismo archivo.\nPuede incluir particiones, modelos de evolución, soporte, tiempos, HPD, etc.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ggtree_intro.html#formato-newick-cómo-leerlo-y-escribirlo",
+    "href": "chapters/ggtree_intro.html#formato-newick-cómo-leerlo-y-escribirlo",
+    "title": "Introducción",
+    "section": "🌿 Formato Newick: cómo leerlo y escribirlo",
+    "text": "🌿 Formato Newick: cómo leerlo y escribirlo\nEl formato Newick es el estándar más extendido para representar árboles filogenéticos en texto plano. Es compacto, portable y lo admiten prácticamente todos los programas.\n\n📏 Reglas de sintaxis esenciales en Newick\n\nParéntesis = clados\nCada par de paréntesis define un clado.\n👉 Ejemplo:\n(A,B)\nSignifica que A y B son hermanas.\nComas = separación de taxones o clados\nLos elementos dentro de un mismo nivel se separan con comas.\n👉 Ejemplo:\n((A,B),C)\n\nAquí C es hermana del clado (A,B).\n\nLongitudes de rama = :valor\nLas longitudes (ej. sustituciones por sitio) se colocan después de cada taxón o nodo.\n👉 Ejemplo:\n(A:0.1,B:0.2):0.05\nA → rama de longitud 0.1\nB → rama de longitud 0.2\nNodo interno (A,B) → rama de longitud 0.05\nTodo árbol termina con\n👉 Ejemplo:\n((A,B),C);\nSoportes en nodos internos\n👉 Ejemplo:\n(A,B)90:0.05\n\n💡 Los soportes (90, 85) se colocan después del ) del clado y antes de :longitud de la rama interna de ese clado.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introducción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ggtree_intro.html#tidyverse",
+    "href": "chapters/ggtree_intro.html#tidyverse",
+    "title": "Tidyverse, ggplot2 y ggtree",
+    "section": "",
+    "text": "dplyr → manipulación de datos (filtrar, resumir, seleccionar).\ntidyr → transformar tablas entre formatos anchos/largos.\nreadr → lectura y escritura de archivos de texto.\nggplot2 → visualización de datos.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tidyverse, ggplot2 y ggtree</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/importacion.html",
+    "href": "chapters/importacion.html",
+    "title": "Importación",
+    "section": "",
+    "text": "Árbol que utilizaremos como ejemplo en el tutorial\nEl árbol que usaremos proviene del artículo de Gutiérrez-Rodríguez et al., publicado en la revista Invertebrate Systematics (2022). En este trabajo se analizó la diversidad y las relaciones evolutivas del género Stenopelmatus (Orthoptera: Stenopelmatidae: Stenopelmatinae), conocidos en México como “caras de niño” y en Estados Unidos como “Jerusalem crickets”.\nEl estudio integró datos mitocondriales (cox1) y nucleares (3RAD) para reconstruir la filogenia del grupo, revelando una amplia diversificación y una marcada estructura filogenética en Mesoamérica. Además, los autores listaron las accesiones de cox1 y las lecturas de 3RAD por localidad, garantizando la trazabilidad de los datos utilizados.\nPara nuestro tutorial trabajaremos con dos archivos complementarios:\nEstos dos árboles serán nuestros hilos conductores para mostrar, paso a paso, cómo transformar archivos .tre crudos en figuras claras, reproducibles y listas para ser compartidas con el mundo.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Importación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/importacion.html#importación-de-árboles-en-r",
+    "href": "chapters/importacion.html#importación-de-árboles-en-r",
+    "title": "Importación",
+    "section": "Importación de árboles en R",
+    "text": "Importación de árboles en R\nUna vez que tenemos identificados nuestros archivos de ejemplo, el siguiente paso es llevarlos a R. Los árboles filogenéticos suelen distribuirse en distintos formatos, y dependiendo del programa de origen, necesitaremos elegir la función y paquete adecuados para leerlos.\n\nPaquetes principales\n\nape\n\nread.tree() → para archivos NEWICK (.tre, .nwk).\nread.nexus() → para archivos NEXUS (.nex).\nDevuelve objetos de clase phylo, que representan la estructura básica del árbol (topología, nombres de puntas, longitudes de rama).\n\ntreeio\n\nread.newick() → NEWICK enriquecido.\nread.nexus() → NEXUS con posibilidad de extraer metadatos.\nread.beast() → archivos de BEAST con información de datación, HPD y posterior.\nread.raxml() → árboles de RAxML con soportes de nodos.\nDevuelve objetos de clase treedata, que son árboles con una tabla de metadatos asociada.\n\nRegla práctica:\n\nSi tu archivo solo tiene topología y longitudes, ape es suficiente.\nSi tu archivo proviene de BEAST, RAxML, IQ-TREE, MrBayes o incluye anotaciones, usa treeio para no perder metadatos.\n\n\n\n\n1. Árbol de máxima verosimilitud (RAxML → phylo)\n\nlibrary(ape)\n\n# Archivo ML (NEWICK)\nf_raxml &lt;- \"../docs/raxml_cox1_Stenopelmatus.tre\"\n\n# Lectura con ape\nml_phylo &lt;- read.tree(f_raxml)\n\n# Clase del objeto\nclass(ml_phylo)\n\n[1] \"phylo\"\n\n# [1] \"phylo\"\n\n\n\n2. Árbol bayesiano (BEAST → treedata)edata”\n\nlibrary(treeio)\n\n# Archivo BEAST\nf_beast &lt;- \"../docs/Beast_Stenopelmatinae_cox1.tre\"\n\n# Lectura con treeio\nbeast_td &lt;- read.beast(f_beast)\n\n# Clase del objeto\nclass(beast_td)\n\n[1] \"treedata\"\nattr(,\"package\")\n[1] \"tidytree\"\n\n# [1] \"tre",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Importación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/importacion.html#árbol-que-utilizaremos-como-ejemplo-en-el-tutorial",
+    "href": "chapters/importacion.html#árbol-que-utilizaremos-como-ejemplo-en-el-tutorial",
+    "title": "Importación",
+    "section": "",
+    "text": "Un árbol obtenido con RAxML (ML, formato NEWICK) a partir del gen cox1.\nUn árbol generado con BEAST (Bayesiano, formato NEXUS/treedata) que incorpora información de datación y barras de HPD, ideal para mostrar cómo integrar y visualizar metadatos temporales.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Importación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/visualizacion.html",
+    "href": "chapters/visualizacion.html",
+    "title": "Visualización",
+    "section": "",
+    "text": "🌳 Visualización de árboles filogenéticos\nLa visualización es clave en el análisis filogenético porque nos permite:\n🔎 Explorar rápidamente la topología del árbol.\n📊 Comunicar resultados de manera clara.\n🖼️ Generar figuras listas para publicación.\nEn R contamos con dos enfoques principales:",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Visualización</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/visualizacion.html#visualización-con-funciones-base-de-r",
+    "href": "chapters/visualizacion.html#visualización-con-funciones-base-de-r",
+    "title": "Visualización",
+    "section": "",
+    "text": "plot da una visualización inmediata y sencilla.\nOpciones limitadas y complicadas de personalización (colores, etiquetas, etc.).\nSirve para inspección rápida, no para figuras de publicación.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Visualización</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/visualizacion.html#visualización-con-ggtree",
+    "href": "chapters/visualizacion.html#visualización-con-ggtree",
+    "title": "Visualización",
+    "section": "Visualización con ggtree",
+    "text": "Visualización con ggtree\nEjemplo básico\n\nlibrary(tidyverse)\nlibrary(ggtree)\nggtree(ml_phylo) +\n  ggtitle(\"Árbol con ggtree\")\n\n\n\n\n\n\n\n\n\nUsa la gramática de gráficos de ggplot2 (capas, estéticas).\nPermite distintos layouts: slanted, circular, fan, etc.\nIntegra fácilmente metadatos y anotaciones.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Visualización</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/visualizacion.html#layouts-diseños-gráficos-del-árbol-en-ggtree",
+    "href": "chapters/visualizacion.html#layouts-diseños-gráficos-del-árbol-en-ggtree",
+    "title": "Visualización",
+    "section": "Layouts (diseños gráficos del árbol) en ggtree",
+    "text": "Layouts (diseños gráficos del árbol) en ggtree\n\nlibrary(patchwork)\n\n# 9 variantes de layout/diseño\nplots &lt;- list(\n  ggtree(ml_phylo),                                            # A recto\n  ggtree(ml_phylo, layout = \"slanted\"),                        # B diagonal\n  ggtree(ml_phylo, layout = \"circular\"),                       # C circular\n  ggtree(ml_phylo, layout = \"fan\", open.angle = 120),          # D abanico\n  ggtree(ml_phylo, layout = \"equal_angle\"),                    # E ángulos iguales\n  ggtree(ml_phylo, layout = \"daylight\"),                       # F daylight\n  ggtree(ml_phylo, branch.length = \"none\"),                    # G sin longitudes\n  ggtree(ml_phylo, branch.length = \"none\", layout = \"circular\"),# H sin longitudes + circular\n  ggtree(ml_phylo, layout = \"daylight\", branch.length = \"none\") # I daylight + sin longitudes\n)\n\n# Márgenes uniformes para que no “salten”\nplots &lt;- lapply(plots, function(p) p + theme(plot.margin = margin(6,6,6,6)))\n\n# Armar la grilla 3x3 y etiquetar A–I automáticamente\np_grid &lt;- wrap_plots(plots, ncol = 3) + plot_annotation(tag_levels = \"A\")\np_grid",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Visualización</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/visualizacion.html#visualización-de-árboles-filogenéticos",
+    "href": "chapters/visualizacion.html#visualización-de-árboles-filogenéticos",
+    "title": "Visualización",
+    "section": "",
+    "text": "plot da una visualización inmediata y sencilla.\nOpciones limitadas y complicadas de personalización (colores, etiquetas, etc.).\nSirve para inspección rápida, no para figuras de publicación.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Visualización</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/visualizacion.html#visualización-con-r-base",
+    "href": "chapters/visualizacion.html#visualización-con-r-base",
+    "title": "Visualización",
+    "section": "Visualización con R base",
+    "text": "Visualización con R base\n\nlibrary(ape)\n# Archivo ML (NEWICK)\nf_raxml &lt;- \"../docs/raxml_cox1_Stenopelmatus.tre\"\n\n# Lectura con ape\nml_phylo &lt;- read.tree(f_raxml)\n\n# Graficar con plot R-base\nplot(ml_phylo, main = \"Árbol con función base\")\n\n\n\n\n\n\n\n\n\nplot da una visualización inmediata y sencilla.\nOpciones limitadas y complicadas de personalización (colores, etiquetas, etc.).\nSirve para inspección rápida, no para figuras de publicación.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Visualización</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/manipulacion.html",
+    "href": "chapters/manipulacion.html",
+    "title": "Manipulación",
+    "section": "",
+    "text": "👁️ Visualizar árbol con ggtree\nAquí pasamos de solo ver el árbol a interactuar con él.\nLa manipulación nos permite explorar mejor la topología y preparar figuras más limpias:\n## Paquetes\nlibrary(tidyverse)\nlibrary(ggtree)\nlibrary(treeio)\nlibrary(ape)\n\n# Archivo ML (NEWICK)\nf_raxml &lt;- \"../docs/raxml_cox1_Stenopelmatus.tre\"\n\n# Lectura con ape\nml_phylo &lt;- read.tree(f_raxml)\n\n# geom_tiplab() agregra nombres de terminales\n# size controla el tamaño del texto\nml_p &lt;- ggtree(ml_phylo) \n\nml_p",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Manipulación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/manipulacion.html#nombres-de-terminales-tips",
+    "href": "chapters/manipulacion.html#nombres-de-terminales-tips",
+    "title": "Manipulación",
+    "section": "Nombres de terminales (tips)",
+    "text": "Nombres de terminales (tips)\n\n## Paquetes\nlibrary(tidyverse)\nlibrary(ggtree)\nlibrary(treeio)\nlibrary(ape)\n\n# Archivo ML (NEWICK)\nf_raxml &lt;- \"../docs/raxml_cox1_Stenopelmatus.tre\"\n\n# Lectura con ape\nml_phylo &lt;- read.tree(f_raxml)\n\n# geom_tiplab() agregra nombres de terminales\n# size controla el tamaño del texto\nggtree(ml_phylo) +\n  geom_tiplab(size = 1.5)",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Manipulación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/manipulacion.html#ver-números-de-nodos-y-tips",
+    "href": "chapters/manipulacion.html#ver-números-de-nodos-y-tips",
+    "title": "Manipulación",
+    "section": "Ver números de nodos y tips",
+    "text": "Ver números de nodos y tips\n\n# ggtree(...)$data expone la tabla interna con columnas como x, y, node, isTip, label\nggtree(ml_phylo) +\n  geom_tiplab(size = 1.6) +\n  geom_text2(aes(label = node, subset = !isTip),\n             hjust = -0.1, size = 2.7, color = \"gray25\")",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Manipulación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/manipulacion.html#el-data-de-un-objeto-phylo",
+    "href": "chapters/manipulacion.html#el-data-de-un-objeto-phylo",
+    "title": "Manipulación",
+    "section": "📊 El “data” de un objeto phylo",
+    "text": "📊 El “data” de un objeto phylo\nCuando cargamos un árbol en R con ape lo que tenemos es un objeto de clase phylo.\nEste objeto contiene varias piezas internas:\n\n# Estructura básica de un árbol phylo\nstr(ml_phylo)\n\nList of 5\n $ edge       : int [1:192, 1:2] 98 99 100 101 101 100 102 102 103 104 ...\n $ edge.length: num [1:192] 0.05274 0.00861 0.06709 0.00582 0.00603 ...\n $ Nnode      : int 96\n $ node.label : chr [1:96] \"\" \"99\" \"66\" \"100\" ...\n $ tip.label  : chr [1:97] \"CNIN3621\" \"CNIN3620\" \"CNIN3640\" \"CNIN3913\" ...\n - attr(*, \"class\")= chr \"phylo\"\n - attr(*, \"order\")= chr \"cladewise\"\n\n\n\n🔀 edge → tabla de conexiones entre nodos (quién es hijo de quién).\n📏 edge.length → longitudes de las ramas.\n🌱 Nnode → número de nodos internos.\n🏷️ node.label → etiquetas de nodos (ej. valores de bootstrap o posterior).\n🌿 tip.label → nombres de las terminales.\n\nCuando usamos ggtree(...), el objeto se transforma en un data.frame interno accesible con $data.\n\n#  Transforma en un data.frame\nml_df &lt;- ml_p$data\n\n# Ver las primeras 10 lineas\nhead(ml_df, 10)\n\n# A tibble: 10 × 9\n   parent  node branch.length label    isTip     x     y branch angle\n    &lt;int&gt; &lt;int&gt;         &lt;dbl&gt; &lt;chr&gt;    &lt;lgl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;\n 1    101     1    0.00582    CNIN3621 TRUE  0.134     4  0.131  14.8\n 2    101     2    0.00603    CNIN3620 TRUE  0.134     5  0.131  18.6\n 3    102     3    0.0530     CNIN3640 TRUE  0.133     6  0.106  22.3\n 4    105     4    0.00000100 CNIN3913 TRUE  0.135     8  0.135  29.7\n 5    105     5    0.00000100 CNIN3641 TRUE  0.135     9  0.135  33.4\n 6    104     6    0.00000100 CNIN4215 TRUE  0.135     7  0.135  26.0\n 7    107     7    0.00430    CNIN4319 TRUE  0.156    11  0.154  40.8\n 8    107     8    0.00000100 CNIN4216 TRUE  0.151    12  0.151  44.5\n 9    106     9    0.00170    CNIN4217 TRUE  0.148    10  0.147  37.1\n10    109    10    0.0443     EF030183 TRUE  0.190    13  0.168  48.2\n\n\nEse data incluye columnas como:\n\n🔗 parent → ID del nodo padre.\n🔢 node → # de nodo.\n📏 branch.length → Longitud de la rama.\n🏷️ label → Nombre del taxón (si es tip) o valor de soporte (si es nodo).\n✅/❌ isTip → TRUE si es terminal, FALSE si es nodo interno.\n📐 x, y → Coordenadas asignadas por ggtree para graficar.\n🔀 branch → Longitud usada para posicionar gráficamente.\n📐 angle → Ángulo de la rama (en layouts circulares o fan).",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Manipulación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/manipulacion.html#ver-números-de-nodos",
+    "href": "chapters/manipulacion.html#ver-números-de-nodos",
+    "title": "Manipulación",
+    "section": "🔢 Ver números de nodos",
+    "text": "🔢 Ver números de nodos\n\n# ggtree(...)$data expone la tabla interna con columnas como x, y, node, isTip, label\nggtree(ml_phylo) +\n  geom_tiplab(size = 1.5) +\n  geom_text2(aes(label = node, subset = !isTip),\n             hjust = -0.1, size = 2.7, color = \"gray25\") \n\n\n\n\n\n\n\n\n👉 Tip: los números de nodos no aparecen en el Newick, son generados por R al leer el árbol.\n\nLos tips siempre se numeran del 1 al número de taxa.\nLos nodos internos siguen con números consecutivos.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Manipulación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/manipulacion.html#rotar-el-árbol",
+    "href": "chapters/manipulacion.html#rotar-el-árbol",
+    "title": "Manipulación",
+    "section": "🔄Rotar el árbol",
+    "text": "🔄Rotar el árbol\n¿Por qué rotar un árbol?\n\nNo cambia la topología: rotar solo invierte el orden de los dos subclados hijos de un nodo interno. Las relaciones evolutivas permanecen idénticas.\nMejora la legibilidad: puedes alinear clados de interés, reducir cruces de ramas y acomodar etiquetas para una figura más limpia.\nEstética para publicación: ayuda a que comparaciones (p. ej., entre clados hermanos) queden “lado a lado” como quieres mostrar en el manuscrito.\n\nEjemplo\n\n# Rotar en el nodo 116 \np_rotate_116 &lt;- ggtree(ml_phylo) +\n    ggtree::rotate(node = 116) \n\n# Vista rápida de los dos “paneles” que guarda ggtree internamente (plot y data)\np_rotate_116[[1]]  # objeto ggplot (la “capa” gráfica lista para imprimir)\n\n\n\n\n\n\n\np_rotate_116[[2]]  # ggtree object extendido (incluye $data con coordenadas)\n\n\n\n\n\n\n\n# Extraes la tabla resultante tras la rotación\nrotated_df &lt;- p_rotate_116[[2]]$data\n\n# Ver las primeras 10 lineas\nhead(rotated_df, 10)\n\n# A tibble: 10 × 9\n   parent  node branch.length label    isTip     x     y branch angle\n    &lt;int&gt; &lt;int&gt;         &lt;dbl&gt; &lt;chr&gt;    &lt;lgl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;\n 1    101     1    0.00582    CNIN3621 TRUE  0.134     4  0.131  14.8\n 2    101     2    0.00603    CNIN3620 TRUE  0.134     5  0.131  18.6\n 3    102     3    0.0530     CNIN3640 TRUE  0.133     6  0.106  22.3\n 4    105     4    0.00000100 CNIN3913 TRUE  0.135     8  0.135  29.7\n 5    105     5    0.00000100 CNIN3641 TRUE  0.135     9  0.135  33.4\n 6    104     6    0.00000100 CNIN4215 TRUE  0.135     7  0.135  26.0\n 7    107     7    0.00430    CNIN4319 TRUE  0.156    11  0.154  40.8\n 8    107     8    0.00000100 CNIN4216 TRUE  0.151    12  0.151  44.5\n 9    106     9    0.00170    CNIN4217 TRUE  0.148    10  0.147  37.1\n10    109    10    0.0443     EF030183 TRUE  0.190    13  0.168  48.2",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Manipulación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/manipulacion.html#ajustar-el-lienzo-ejes-límites-y-márgenes",
+    "href": "chapters/manipulacion.html#ajustar-el-lienzo-ejes-límites-y-márgenes",
+    "title": "Manipulación",
+    "section": "🖼️ Ajustar el lienzo: ejes, límites y márgenes",
+    "text": "🖼️ Ajustar el lienzo: ejes, límites y márgenes\n📐 Cómo funcionan los ejes en ggtree\n\nEje X (x) → representa la distancia acumulada desde la raíz.\n\nSi tu árbol es de Máxima Verosimilitud o inferencia bayesiana, X suele ser sustituciones por sitio.\nSi es ultramétrico (ej. BEAST), X puede interpretarse como tiempo.\n\nEje Y (y) → es un índice que asigna ggtree automáticamente a cada terminal, de arriba a abajo.\n\nNo es biológico, solo indica la posición vertical de cada taxón.\n\n\n\n# Rango en X (distancia/tiempo)\n# xr → te dice de dónde a dónde llega el árbol en horizontal.\nxr &lt;- range(ml_df$x, na.rm = TRUE)\n\n# Rango en Y (posición de tips/nodos)\n# yr → te da el número mínimo y máximo de posiciones verticales (básicamente cuántos tips).\nyr &lt;- range(ml_df$y, na.rm = TRUE)\n\n# 5% de aire a izquierda/derecha\npad_left  &lt;- 0.05 * diff(xr)\npad_right &lt;- 0.05 * diff(xr)\n\n ggtree(ml_phylo) +\n  # Eje X visible y ajustado\n  scale_x_continuous(\n    name   = \"Distancia (sust./sitio)\", # cambia el nombre si es tiempo\n    breaks = pretty(xr, n = 6),\n    limits = c(xr[1] - pad_left, xr[2] + pad_right),\n    expand = c(0, 0)  # usamos limits, no expand\n  ) +\n  # Eje Y visible con ticks\n  scale_y_continuous(\n    name   = \"Número de taxa\",\n    breaks = pretty(yr, n = 5),\n    expand = expansion(mult = c(0.02, 0.04))\n  ) + \n  # Mostrar ticks y líneas (ggtree los oculta por default)\n  theme(\n    axis.line.y  = element_line(),\n    axis.ticks.y = element_line(),\n    axis.text.y  = element_text(size = 8),\n    axis.title.y = element_text(size = 10),\n    axis.line.x  = element_line(),\n    axis.ticks.x = element_line(),\n    axis.text.x  = element_text(size = 8),\n    axis.title.x = element_text(size = 10)\n    ) \n\nScale for y is already present.\nAdding another scale for y, which will replace the existing scale.\n\n\n\n\n\n\n\n\n\n👉 Para que las etiquetas no se corten, el árbol sea legible y la figura mantenga proporciones al exportar.\n🔑 Pasos básicos:\n\n📐 Calcular rangos en x y y desde ggtree(tr)$data.\n➕ Agregar un poco de aire a la derecha (pad_x) para las etiquetas.\n📏 Usar scale_x_continuous y scale_y_continuous con expand=0 para fijar límites exacto\n✂️ coord_cartesian(clip=\"off\") → deja que sobresalgan etiquetas largas.\n↔︎️ plot.margin → agrega margen extra si se cortan textos.\n📊 geom_treescale → coloca una barra de escala en coordenadas reales.\n\n👉 En pocas líneas: controlas el espacio visible, evitas recortes y aseguras consistencia en tus figuras.\n\n# obtener el numero de terminales\nntips_s &lt;- ml_df %&gt;%\n    filter(isTip == \"TRUE\") %&gt;%\n    nrow()\n\n# Aire extra en X (2% del rango) para no cortar etiquetas\npad_x &lt;- 0.05 * diff(xr)\n\nml_p_adj &lt;- ml_p +\n  geom_treescale(y = -3.5, width = 0.02) + # escala sustituciones por sitio.\n  scale_x_continuous(limits = c(xr[1] - pad_x, xr[2] + pad_x),\n                     expand = c(0, 0)) +   # Limites exactos sin padding automático\n  scale_y_continuous(limits = c(-5, ntips_s + 3),\n                     expand = c(0, 0)) +\n  coord_cartesian(clip = \"off\") +          # Permitir etiquetas largas fuera del panel\n  theme(plot.margin = margin(5.5, 25, 5.5, 5.5)) # Más aire a la derecha\n\nScale for y is already present.\nAdding another scale for y, which will replace the existing scale.\n\n\n💾 Guardado rápido (solo ejemplo)\n\nggsave(ml_p_adj, file = \"../docs/prueba_impresion.png\", width = 8, height = 10, dpi = 300)",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Manipulación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/manipulacion.html#soportes-de-nodos",
+    "href": "chapters/manipulacion.html#soportes-de-nodos",
+    "title": "Manipulación",
+    "section": "🛡️*Soportes de nodos",
+    "text": "🛡️*Soportes de nodos\nEn un árbol de Máxima Verosimilitud (ML), los nodos internos suelen llevar valores de bootstrap que indican qué tan confiable es cada agrupación:\n\n🔢 Primero podemos mostrar los valores en crudo (números en cada nodo).\n⚫ Después, para figuras más limpias, podemos resumir gráficamente los soportes:\n\nBootstrap &gt; 80 → círculos negros (alta confianza).\nBootstrap 50–80 → círculos grises (confianza moderada).\nBootstrap &lt; 50 → círculos blancos (confianza baja).\n\n\n👉 Esto permite pasar de una visualización informativa (con números) a una visualización estética y clara.\n\nA) Mostrar soportes “en crudo”\n\n# Soportes tal cual vienen del árbol (RAxML suele guardarlos en node.label)\nml_p_adj  +\n    geom_text2(aes(label = label, subset = !isTip & label != \"\"),\n               size = 2.5, vjust = -0.3, hjust = 1.2)\n\n\n\n\n\n\n\n\n\n\nB) Puntos según umbrales de bootstrap\n\n&gt; 80: círculos negros\n50–80: círculos grises\n&lt; 50: círculos blancos\n\n\n# Puntos por umbral de bootstrap\nml_p_adj  &lt;- ml_p_adj  +\n  # Negro: &gt;80\n  geom_point2(aes(subset = !isTip & as.numeric(label) &gt; 80),\n              size = 2.5, shape = 16, color = \"black\") +\n  # Gris: 50–80\n  geom_point2(aes(subset = !isTip & as.numeric(label) &gt;= 50 & as.numeric(label) &lt;= 80),\n              size = 2.5, shape = 16, color = \"grey40\") +\n  # Blanco: &lt;50\n  geom_point2(aes(subset = !isTip & as.numeric(label) &lt; 50),\n              size = 2.5, shape = 21, fill = \"white\", color = \"black\")\n\nml_p_adj",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Manipulación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/manipulacion.html#resaltar-de-terminales",
+    "href": "chapters/manipulacion.html#resaltar-de-terminales",
+    "title": "Manipulación",
+    "section": "🎨 Resaltar de terminales",
+    "text": "🎨 Resaltar de terminales\nHasta ahora solo hemos visto el árbol como estructura y hemos manipulado nodos o tamaños.\nEn esta parte vamos a enriquecerlo con información biológica:\n\n🔤 Pintar los nombres de las terminales por categorías (ej. S. apterous, S. micropterous…).\n🖼️ Resaltar clados completos con recuadros de color (highlight).\n📌 Agregar etiquetas de grupo directamente en el árbol.\n\n\n# 1) Paleta por categoría funcional (ajústala si quieres)\npal &lt;- c(\n  \"Stenopelmatus_apterous\"     = \"grey60\",\n  \"Stenopelmatus_micropterous\" = \"#9b6041\",\n  \"Stenopelmatus_macropterous\" = \"#f0b354\",\n  \"Ammopelmatus_apterous\"     = \"#72b3e6\",\n  \"Outgroup\"        = \"grey80\"\n)\n\n# Árbol + tabla de anotaciones\nml_p_adj +\n    geom_tiplab(aes(color = Species), size = 2.5, lineheight = .9) +\n    scale_color_manual(values = pal, na.value = \"black\") +\n    guides(color = guide_legend(title = \"Grupo\"))",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Manipulación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/manipulacion.html#integrar-metadatos-al-árbol-con-ggtree",
+    "href": "chapters/manipulacion.html#integrar-metadatos-al-árbol-con-ggtree",
+    "title": "Manipulación",
+    "section": "🔗 Integrar metadatos al árbol con %<+% (ggtree)",
+    "text": "🔗 Integrar metadatos al árbol con %&lt;+% (ggtree)\n%&lt;+% es el “enchufe” de ggtree para inyectar metadatos (una tabla) directamente en el árbol, de modo que puedas pintar, etiquetar y resaltar usando columnas de esa tabla (p. ej., Species, Genus, Locality, etc.).\n\n🧠 Idea clave\n\nEl árbol tiene un nombre por tip en su columna label (la que ves en ggtree(tr)$data).\nTu tabla de metadatos tiene una columna con los mismos nombres (p. ej., Sample).\n%&lt;+% hace un left join interno: empata label ↔︎ la columna de tu tabla y adjunta esas columnas al árbol.\n\n✅ Cuándo usar %&lt;+%\n\nCuando tus IDs de tips en el árbol y tu tabla coinciden 1:1 (mismo texto).\nCuando quieres evitar hacer joins manuales con dplyr y trabajar de inmediato con geom_* de ggtree.\n\n\n\n🧩 Requisitos mínimos\n\nLa tabla debe tener una columna con los mismos nombres que label del árbol.\nSi tu columna no se llama label, renómbrala en tu tabla.\n\n\n# Cargar la tabla\ndf_stenopelmatus &lt;- read.csv(\"../docs/stenopelmatus.csv\") %&gt;%\n    rename(label = Sample) # renombrar las columna Sample por label\n\nhead(df_stenopelmatus)\n\n     label    Lat    Long                    Species\n1 CNIN3620 15.649 -92.809 Stenopelmatus_micropterous\n2 CNIN3621 15.649 -92.809 Stenopelmatus_micropterous\n3 CNIN3624 15.722 -92.939 Stenopelmatus_macropterous\n4 CNIN3625 15.722 -92.939 Stenopelmatus_macropterous\n5 CNIN3626 15.722 -92.939 Stenopelmatus_macropterous\n6 CNIN3630 19.631 -97.009     Stenopelmatus_apterous\n\n#Unir árbol + informacion extra \nml_p &lt;- ml_p %&lt;+% df_stenopelmatus\n\nhead(ml_p$data[,4:12])\n\n# A tibble: 6 × 9\n  label    isTip     x     y branch angle   Lat Long    Species                 \n  &lt;chr&gt;    &lt;lgl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;chr&gt;   &lt;chr&gt;                   \n1 CNIN3621 TRUE  0.134     4  0.131  14.8  15.6 -92.809 Stenopelmatus_micropter…\n2 CNIN3620 TRUE  0.134     5  0.131  18.6  15.6 -92.809 Stenopelmatus_micropter…\n3 CNIN3640 TRUE  0.133     6  0.106  22.3  16.7 -94.233 Stenopelmatus_micropter…\n4 CNIN3913 TRUE  0.135     8  0.135  29.7  16.2 -96.536 Stenopelmatus_micropter…\n5 CNIN3641 TRUE  0.135     9  0.135  33.4  16.2 -96.536 Stenopelmatus_micropter…\n6 CNIN4215 TRUE  0.135     7  0.135  26.0  16.2 -96.536 Stenopelmatus_micropter…",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Manipulación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/manipulacion.html#etiquetas-de-las-terminales",
+    "href": "chapters/manipulacion.html#etiquetas-de-las-terminales",
+    "title": "Manipulación",
+    "section": "🎨 Etiquetas de las terminales",
+    "text": "🎨 Etiquetas de las terminales\nHasta ahora solo hemos visto el árbol como estructura y hemos manipulado nodos o tamaños.\nEn esta parte vamos a enriquecerlo con información biológica:\n\n🔤 Pintar los nombres de las terminales por categorías (ej. S. apterous, S. micropterous…).\n\n\n# Paleta por categoría funcional (ajústala si quieres)\npal &lt;- c(\n  \"Stenopelmatus_apterous\"     = \"#56ae6c\",\n  \"Stenopelmatus_micropterous\" = \"#a24f99\",\n  \"Stenopelmatus_macropterous\" = \"#af953c\",\n  \"Ammopelmatus_apterous\"     = \"#6971c9\",\n  \"Outgroup\"        = \"#ba4a4f\"\n)\n\nml_p_adj +\n    geom_tiplab(aes(color = Species), size = 2.5, offset = 0.003) +\n    scale_color_manual(\n    values = pal,\n    na.value = \"black\",\n    # orden explícito de los grupos\n    breaks = c(\"Ammopelmatus_apterous\",\n               \"Stenopelmatus_apterous\", \n               \"Stenopelmatus_macropterous\",\n               \"Stenopelmatus_micropterous\",\n               \"Outgroup\"),\n    labels = c(Ammopelmatus_apterous = expression(bolditalic(\"A. apterous\")),\n               Stenopelmatus_apterous = expression(bolditalic(\"S. apterous\")),\n               Stenopelmatus_macropterous = expression(bolditalic(\"S. macropterous\")),\n               Stenopelmatus_micropterous = expression(bolditalic(\"S. micropterous\")),\n               Outgroup = expression(bold(\"Outgroup\")))) +\n  guides(color = guide_legend(title = \"Species\",\n                              override.aes = list(size = 4))) +\n  theme(\n    legend.position = c(0.25, 0.98),  # esquina superior derecha (98% ancho/alto)\n    legend.justification = c(\"right\", \"top\"), # anclar a esa esquina\n    legend.background = element_rect(fill = \"white\", color = \"black\"), # recuadro\n    legend.key = element_rect(fill = \"white\", color = \"black\"),        # caja de cada color\n    legend.title = element_text(size = 10, face = \"bold\"),\n    legend.text  = element_text(size = 9))\n\n\n\n\n\n\n\n\n\n🖼️ Resaltar clados completos con recuadros de color (highlight).\n\n\n# pal: tu paleta por especie (ya definida antes)\nml_p_adj +\n  geom_tiplab(\n    aes(fill = Species, label = label),  # fill por especie\n    color = \"grey15\",\n    geom = \"label\",                      # cajita detrás del texto\n    label.size = 0,                      # sin borde en la cajita\n    label.padding = unit(0.12, \"lines\"), # relleno interno de la cajita\n    size = 2.6,\n    offset = 0.003,\n    show.legend = TRUE\n  ) +\n  scale_fill_manual(\n    values = pal,\n    na.value = \"black\",\n    # orden explícito de los grupos\n    breaks = c(\"Ammopelmatus_apterous\",\n               \"Stenopelmatus_apterous\", \n               \"Stenopelmatus_macropterous\",\n               \"Stenopelmatus_micropterous\",\n               \"Outgroup\"),\n    labels = c(Ammopelmatus_apterous = expression(bolditalic(\"A. apterous\")),\n               Stenopelmatus_apterous = expression(bolditalic(\"S. apterous\")),\n               Stenopelmatus_macropterous = expression(bolditalic(\"S. macropterous\")),\n               Stenopelmatus_micropterous = expression(bolditalic(\"S. micropterous\")),\n               Outgroup = expression(bold(\"Outgroup\")))) +\n  guides(fill = guide_legend(\n    title = \"Species\",\n    # símbolo cuadrado, sin letra y un poco más pequeño para que el gap sea menor\n    override.aes = list(shape = 15, size = 4, label = NULL, colour = NA, stroke = 0),\n    label.hjust = 0, title.hjust = 0)) +\n  theme(\n    legend.position      = c(0.02, 0.98),\n    legend.justification = c(\"left\", \"top\"),\n    legend.background    = element_rect(fill = \"white\", color = \"white\"),\n              # menos espacio entre key y texto\n    legend.title         = element_text(size = 10, face = \"bold\"),\n    legend.text          = element_text(size = 9, margin = margin(l = 0))\n  )\n\n\n\n\n\n\n\n\n\n📌 Alinear y extender las etiquetas\n\n\n# pal: tu paleta por especie (ya definida antes)\nml_p_adj +\n  geom_tiplab(\n    aes(fill = Species, label = label),  # fill por especie\n    color = \"grey15\",\n    geom = \"label\",                      # cajita detrás del texto\n    label.size = 0,                      # sin borde en la cajita\n    label.padding = unit(0.12, \"lines\"), # relleno interno de la cajita\n    size = 2.6,\n    offset = 0.003,\n    show.legend = TRUE,\n    align = TRUE,\n    linetype = \"dotted\", \n    linesize = 0.3\n  ) +\n  scale_fill_manual(\n    values = pal,\n    na.value = \"black\",\n    # orden explícito de los grupos\n    breaks = c(\"Ammopelmatus_apterous\",\n               \"Stenopelmatus_apterous\", \n               \"Stenopelmatus_macropterous\",\n               \"Stenopelmatus_micropterous\",\n               \"Outgroup\"),\n    labels = c(Ammopelmatus_apterous = expression(bolditalic(\"A. apterous\")),\n               Stenopelmatus_apterous = expression(bolditalic(\"S. apterous\")),\n               Stenopelmatus_macropterous = expression(bolditalic(\"S. macropterous\")),\n               Stenopelmatus_micropterous = expression(bolditalic(\"S. micropterous\")),\n               Outgroup = expression(bold(\"Outgroup\")))) +\n  guides(fill = guide_legend(\n    title = \"Species\",\n    # símbolo cuadrado, sin letra y un poco más pequeño para que el gap sea menor\n    override.aes = list(shape = 15, size = 4, label = NULL, colour = NA, stroke = 0),\n    label.hjust = 0, title.hjust = 0)) +\n  theme(\n    legend.position      = c(0.02, 0.98),\n    legend.justification = c(\"left\", \"top\"),\n    legend.background    = element_rect(fill = \"white\", color = \"white\"),\n              # menos espacio entre key y texto\n    legend.title         = element_text(size = 10, face = \"bold\"),\n    legend.text          = element_text(size = 9, margin = margin(l = 0))\n  )",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Manipulación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/exportacion.html",
+    "href": "chapters/exportacion.html",
+    "title": "Exportación",
+    "section": "",
+    "text": "📤 Exportación de gráficos con ggsave",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Exportación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/exportacion.html#formatos-comunes",
+    "href": "chapters/exportacion.html#formatos-comunes",
+    "title": "Exportación",
+    "section": "1️⃣ Formatos comunes",
+    "text": "1️⃣ Formatos comunes\n\nPNG → formato raster (pixeles). Bueno para presentaciones o web.\nTIFF → formato raster sin pérdida, estándar en revistas (soporta alta resolución).\nPDF / EPS / SVG → formatos vectoriales (pueden modificarse en Corel Draw, Illustrator o Inkscape). Escalan sin perder calidad (ideales para publicación).\n\nEjemplo:\nlibrary(tidyverse)\nggsave(file = \"../docs/arbol.png\", plot = ml_p_adj) \nggsave(file = \"../docs/arbol.pdf\", plot = ml_p_adj)",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Exportación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/exportacion.html#tamaños-y-dimensiones",
+    "href": "chapters/exportacion.html#tamaños-y-dimensiones",
+    "title": "Exportación",
+    "section": "2️⃣ Tamaños y dimensiones",
+    "text": "2️⃣ Tamaños y dimensiones\n\nSe controlan con los argumentos width y height (en pulgadas).\nAlgunas revistas especifican:\n\n1 columna: 85 mm ≈ 3.35 in\n2 columnas: 170 mm ≈ 6.7 in\n\nConvertir mm → pulgadas:\n\nmilimetros &lt;- 85\npulgadas &lt;- milimetros / 25.4\npulgadas\nEjemplo:\nggsave(\"arbol.tiff\", plot = p, width = 6, height = 6)",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Exportación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/exportacion.html#resolución-y-calidad",
+    "href": "chapters/exportacion.html#resolución-y-calidad",
+    "title": "Exportación",
+    "section": "3️⃣ Resolución y calidad",
+    "text": "3️⃣ Resolución y calidad\n\ndpi (dots per inch) → resolución de la imagen\nRevistas científicas suelen pedir:\n\n300 dpi para figuras a color.\n600 dpi para figuras en blanco y negro.\n1200 dpi para ilustraciones tipo línea (esquemas).\n\n\nEjemplo:\nggsave(\"arbol.tiff\", plot = ml_p_adj, width = 6, height = 6, dpi = 600, compression = \"lzw\")",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Exportación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/exportacion.html#consejos-prácticos",
+    "href": "chapters/exportacion.html#consejos-prácticos",
+    "title": "Exportación",
+    "section": "4️⃣ Consejos prácticos ✨",
+    "text": "4️⃣ Consejos prácticos ✨\n\n🔎 Siempre verificar la guía de autores de la revista antes de exportar.\n📊 Guardar versión raster (TIFF/PNG) y versión vectorial (PDF/SVG).\n🖼️ Usar ggsave() en lugar de copiar/pegar desde RStudio, ya que garantiza calidad.\n📏 Ajustar proporciones con aspect.ratio en el tema de ggplot si necesitas un formato exacto.\n📝 Si tu gráfico tiene texto pequeño, aumenta size en las capas de texto antes de exportar.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Exportación</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/exportacion.html#consejo-prácticos",
+    "href": "chapters/exportacion.html#consejo-prácticos",
+    "title": "Exportación",
+    "section": "4️⃣ Consejo prácticos ✨",
+    "text": "4️⃣ Consejo prácticos ✨\n\nDefine desde el inicio el tamaño final de la figura (ancho y alto en pulgadas o mm) y trabaja sobre ese lienzo.\nAsí evitas que:\n\nEl texto se vea demasiado pequeño o grande al cambiar las dimensiones.\nLos elementos del gráfico se “desconfiguren” al ajustar después resolución y tamaño.\n\n📊 Guardar versión raster (TIFF/PNG) y versión vectorial (PDF/SVG).\n🖼️ Usar ggsave() en lugar de copiar/pegar desde RStudio, ya que garantiza calidad.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Exportación</span>"
+    ]
+  }
+]

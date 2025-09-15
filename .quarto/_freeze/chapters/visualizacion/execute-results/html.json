@@ -1,0 +1,17 @@
+{
+  "hash": "6456ec3c47fc2b4afb0026154e34bba3",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Visualización\"\nformat: html\n---\n\n\n\n\n\n## 🌳 Visualización de árboles filogenéticos\n\nLa **visualización** es clave en el análisis filogenético porque nos permite:\n\n🔎 **Explorar** rápidamente la topología del árbol.\\\n📊 **Comunicar** resultados de manera clara.\\\n🖼️ **Generar figuras** listas para publicación.\n\nEn **R** contamos con dos enfoques principales:\n\n## Visualización con `R base`\n\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(ape)\n# Archivo ML (NEWICK)\nf_raxml <- \"../docs/raxml_cox1_Stenopelmatus.tre\"\n\n# Lectura con ape\nml_phylo <- read.tree(f_raxml)\n\n# Graficar con plot R-base\nplot(ml_phylo, main = \"Árbol con función base\")\n```\n\n::: {.cell-output-display}\n![](visualizacion_files/figure-html/unnamed-chunk-1-1.png){width=672}\n:::\n:::\n\n\n\n\n\n-   `plot` da una visualización inmediata y sencilla.\n\n-   Opciones limitadas y complicadas de personalización (colores, etiquetas, etc.).\n\n-   Sirve para inspección rápida, no para figuras de publicación.\n\n## Visualización con `ggtree`\n\nEjemplo básico\n\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(tidyverse)\nlibrary(ggtree)\nggtree(ml_phylo) +\n  ggtitle(\"Árbol con ggtree\")\n```\n\n::: {.cell-output-display}\n![](visualizacion_files/figure-html/unnamed-chunk-2-1.png){width=672}\n:::\n:::\n\n\n\n\n\n-   Usa la *gramática de gráficos* de **ggplot2** (capas, estéticas).\n\n-   Permite distintos layouts: `slanted`, `circular`, `fan`, etc.\n\n-   Integra fácilmente metadatos y anotaciones.\n\n## Layouts (diseños gráficos del árbol) en ggtree\n\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(patchwork)\n\n# 9 variantes de layout/diseño\nplots <- list(\n  ggtree(ml_phylo),                                            # A recto\n  ggtree(ml_phylo, layout = \"slanted\"),                        # B diagonal\n  ggtree(ml_phylo, layout = \"circular\"),                       # C circular\n  ggtree(ml_phylo, layout = \"fan\", open.angle = 120),          # D abanico\n  ggtree(ml_phylo, layout = \"equal_angle\"),                    # E ángulos iguales\n  ggtree(ml_phylo, layout = \"daylight\"),                       # F daylight\n  ggtree(ml_phylo, branch.length = \"none\"),                    # G sin longitudes\n  ggtree(ml_phylo, branch.length = \"none\", layout = \"circular\"),# H sin longitudes + circular\n  ggtree(ml_phylo, layout = \"daylight\", branch.length = \"none\") # I daylight + sin longitudes\n)\n\n# Márgenes uniformes para que no “salten”\nplots <- lapply(plots, function(p) p + theme(plot.margin = margin(6,6,6,6)))\n\n# Armar la grilla 3x3 y etiquetar A–I automáticamente\np_grid <- wrap_plots(plots, ncol = 3) + plot_annotation(tag_levels = \"A\")\np_grid\n```\n\n::: {.cell-output-display}\n![](visualizacion_files/figure-html/unnamed-chunk-3-1.png){width=1152}\n:::\n:::\n",
+    "supporting": [
+      "visualizacion_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

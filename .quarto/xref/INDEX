@@ -1,0 +1,32 @@
+{
+  "index.qmd": {
+    "index.html": "78843419"
+  },
+  "about.qmd": {
+    "about.html": "945c5b73"
+  },
+  "chapters/intro.qmd": {
+    "intro.html": "74dae906"
+  },
+  "chapters/ggtree_intro.qmd": {
+    "ggtree_intro.html": "39aaddcb"
+  },
+  "chapters/importacion.qmd": {
+    "importacion.html": "8daca8e8"
+  },
+  "chapters/visualizacion.qmd": {
+    "visualizacion.html": "8f0de2dd"
+  },
+  "chapters/manipulacion.qmd": {
+    "manipulacion.html": "445164b9"
+  },
+  "chapters/exportacion.qmd": {
+    "exportacion.html": "411cc10f"
+  },
+  "chapters/datacion.qmd": {
+    "datacion.html": "3a10c5e5"
+  },
+  "chapters/ejercicios.qmd": {
+    "ejercicios.html": "d0a1e26b"
+  }
+}

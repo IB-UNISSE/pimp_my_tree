@@ -1,0 +1,41 @@
+---
+title: "TÚNEAME MI ÁRBOL"
+---
+
+![](images/baner-01.png)
+
+Este taller se imparte por parte de la **UniSSE** en el marco del **Simposio de Estudiantes 2025**, organizado por el **Instituto de Biología de la UNAM** 🎓🌿.
+
+El taller está dirigido a personas interesadas en la **visualización y personalización de árboles filogenéticos en R**. A lo largo de la sesión se revisarán los **fundamentos de los árboles evolutivos** 🌱, los **formatos más utilizados** 📂 y las principales herramientas para manipular y enriquecer su representación gráfica.
+
+Con el apoyo de paquetes como **ggtree**, **ape** 🐒 y **treeio**, las y los participantes aprenderán a:
+
+-   📖 **Leer, manipular y explorar** árboles filogenéticos.
+
+-   🔗 **Integrar datos** asociados a los taxa para enriquecer la visualización.
+
+-   🎨 **Personalizar estilos, colores, etiquetas y escalas evolutivas.**
+
+-   📤 **Exportar y compartir** gráficos de alta calidad para presentaciones y publicaciones.
+
+💻 **Requisitos:**\
+Es necesario contar con **conocimientos básicos de R** y tener instalado **R y RStudio** en su computadora para seguir las prácticas.
+
+------------------------------------------------------------------------
+
+## 📦 Paquetería necesaria en R
+
+Antes de comenzar, asegúrate de tener instalados los siguientes paquetes:
+
+``` r
+install.packages(c("tidyverse", "ape", "phytools", "patchwork"))
+```
+
+Y desde Bioconductor para **ggtree** y **treeio**:
+
+``` r
+if (!require("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+
+BiocManager::install(c("ggtree", "treeio"))
+```

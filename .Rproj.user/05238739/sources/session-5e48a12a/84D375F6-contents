@@ -1,0 +1,37 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "TÚNEAME MI ÁRBOL"
+  author: "Dra. Karen López y Dr. Cristian Cervantess"
+  date: today
+  sidebar:
+    logo: images/logo.png   # aquí apuntas al logo
+  chapters:
+    - index.qmd
+    - chapters/intro.qmd
+    - chapters/ggtree_intro.qmd
+    - chapters/importacion.qmd
+    - chapters/visualizacion.qmd
+    - chapters/manipulacion.qmd
+    - chapters/exportacion.qmd
+    - chapters/datacion.qmd
+    - chapters/ejercicios.qmd
+
+format:
+  html:
+    theme: litera
+    css: styles/styles.css   # usa un solo CSS (ver punto 3)
+    toc: true
+    toc-depth: 2
+    number-sections: false
+
+editor: visual
+
+# Publicación a gh-pages (opcional)
+publish:
+  gh-pages:
+    branch: gh-pages
+    dir: _book
+

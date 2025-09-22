@@ -154,7 +154,7 @@
     "href": "chapters/r_markdown.html#crear-el-archivo-.rmd",
     "title": "R Markdown",
     "section": "📝 Crear el archivo .Rmd",
-    "text": "📝 Crear el archivo .Rmd\n\nRStudio → File → New File → R Markdown…\nTitle: Túneame mi Árbol — Taller · Output: HTML\nGuarda como Taller_PimpMyTree.Rmd en la carpeta raíz.\n\nPlantilla (copiar/pegar)\n---\ntitle: \"Túneame mi Árbol — Taller\"\nauthor: \"Nombre del alumno\"\noutput:\n  html_document:\n    toc: true\n    toc_depth: 2\n    theme: readable\n---",
+    "text": "📝 Crear el archivo .Rmd\n\nRStudio → File → New File → R Markdown…\nTitle: Túneame mi Árbol — Taller · Output: HTML\nGuarda como Taller_PimpMyTree.Rmd en la carpeta raíz.\n\nPlantilla (copiar/pegar)\n---\ntitle: \"Túneame mi Árbol — Taller\"\nauthor: \"Nombre del alumno\"\ndate: \"2025-09-22\"\noutput: html_document\n---",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>R Markdown</span>"
     ]

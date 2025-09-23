@@ -3,3 +3,101 @@ title: "Ejercicios"
 format: html
 ---
 
+## Ejercicio — Árbol enraizado (A, B, C; D outgroup), no ultramétrico
+
+### 1) En formato Newick:
+
+Escribe un árbol **enraizado**, **no ultramétrico**, con 4 taxones **A, B, C** y **D** como **outgroup**.
+
+Incluye **longitudes de rama en centímetros** y **soportes** en los **nodos internos**.
+
+**Datos:**
+
+-   **Longitudes de ramas (cm)**
+
+    -   Puntas: **A = 4**, **B = 2**, **C = 5**, **D = 6**
+
+    -   Internas: **(A,B) = 2**, **((A,B),C) = 2**
+
+-   **Soportes (bootstrap)**
+
+    -   Nodo **(A,B)**: **95**
+
+    -   Nodo **((A,B),C)**: **90**
+
+### 2) Ahora dibújalo a mano en cm:
+
+Con una regla, traza cada rama exactamente con su longitud en **centímetros**.
+
+Añade una **barra de escala** que diga: **“1 unidad = 1 cm”**.
+
+### 3) Ahora en R: exporta el árbol en formato Newick y dibújalo con ggtree.
+
+### 4) Genera una tabla .csv con metadatos y úsalos en el plot.
+
+**Requisito:** la tabla debe tener columnas `label`, `genero`, `especie`, `grupo`, y debe **coincidir** con el árbol (labels A–D).
+
+-   A — *Dahlia pinnata* — planta con flor
+
+-   B — *Rosa chinensis* — planta con flor
+
+-   C — *Pinus cembroides* — conífera
+
+-   D — *Pteridium aquilinum* — helecho
+
+### 5) Cambia nombres de terminales por sus nombres científicos y resalta clados por el grupo al que pertenecen
+
+### 6) Agrega el soporte a los nodos
+
+
+```{r, include=FALSE, message=FALSE, warning=FALSE, fig.width=6, fig.height=6, dpi=300}
+
+library(tidyverse)
+library(ape)
+library(ggtree)
+library(dplyr)
+library(readr)
+
+# 1) Cargar árbol y metadatos
+tree_bs <-  ("(((A:4,B:2)95:2,C:5)90:2,D:6);")
+phy <- read.tree(text = tree_bs)
+str(phy)
+meta <- meta <- tibble::tibble(
+  label  = c("A",       "B",            "C",               "D"),
+  genero = c("Dahlia",  "Rosa",         "Pinus",           "Pteridium"),
+  especie= c("pinnata", "chinensis",    "cembroides",      "aquilinum"),
+  grupo  = c("planta con flor", "planta con flor", "conífera", "helecho")
+) %>%
+  mutate(
+    label_sci  = paste(genero, especie),
+  )
+
+
+pp <- ggtree(phy, size = 0.8) %<+% meta
+
+pp_df <- pp$data
+
+# obtener el numero de terminales
+ntips_s <- pp_df %>%
+  filter(isTip == "TRUE") %>%
+  nrow()
+
+xr <- range(pp_df$x, na.rm = TRUE)
+
+# Aire extra en X (2% del rango) para no cortar etiquetas
+pad_x <- 0.5 * diff(xr)
+
+pp + 
+  scale_x_continuous(limits = c(xr[1] - pad_x, xr[2] + pad_x),
+                     expand = c(0, 0)) +   # Limites exactos sin padding automático
+  scale_y_continuous(limits = c(-0.5, ntips_s + 0.5),
+                     expand = c(0, 0)) +
+  coord_cartesian(clip = "off") +          # Permitir etiquetas largas fuera del panel
+  geom_tiplab(aes(label = label_sci, fill = grupo), fontface = "italic",
+              size = 3, geom = "label", color = "grey15",) +
+  geom_treescale(width = 1, x = 4, y = -0.2) +
+  geom_text2(aes(label = label, subset = !isTip & label != ""),
+             size = 2.5, vjust = -0.3, hjust = 1.2) +
+  theme(legend.position  = c(0.02, 0.98),
+        legend.justification = c("left", "top"))
+```

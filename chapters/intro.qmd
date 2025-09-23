@@ -13,13 +13,15 @@ Un **árbol filogenético** es una representación gráfica que describe las **r
 
 ## 🌿 ¿Qué representan los árboles filogenéticos?
 
--   🔗 **Relaciones evolutivas:** cómo están relacionadas las especies entre sí.
+-   🔗 **Relaciones evolutivas:** cómo están relacionadas las especies entre síndefined.
 
 -   📏 **Distancia genética:** medida de cambio evolutivo (por ejemplo, el número de sustituciones por sitio).
 
 -   ⏳ **Tiempo evolutivo:** en el caso de árboles ultramétricos.
 
 -   🌳 **Eventos de especiación:** reflejados en los nodos internos.
+
+💡 **Nota**: en árboles obtenidos con **métodos de distancia** (filogramas de similitud), el enfoque es distinto: representan “quién se parece más a quién”, pero no reconstruyen ancestros ni relaciones evolutivas directas.
 
 ## 🧩 Componentes del árbol
 
@@ -33,7 +35,7 @@ Un **árbol filogenético** es una representación gráfica que describe las **r
 
 -   📏 **Escala**: barra de referencia que indica cuánto equivale una unidad de longitud de rama.
 
-    -   En árboles de **distancia genética**, suele representar el **número de sustituciones por sitio**.
+    -   En árboles de **distancia genética**, número de sustituciones (cambios) esperados por sitio.
 
     -   En árboles **ultramétricos**, la escala corresponde a **tiempo evolutivo** (millones de años, por ejemplo).
 
@@ -85,7 +87,7 @@ Encuentra el árbol que **maximiza la probabilidad de observar los datos** bajo 
 
 #### 🔹 Inferencia Bayesiana
 
-Estima la **probabilidad de los árboles dado los datos y un modelo de evolución**, usando **MCMC** para explorar el espacio de árboles.
+Estima la **probabilidad posterior** de los árboles dado los datos y un modelo de evolución, usando MCMC para explorar el espacio de árboles.
 
 -   💻 **Programas:** *MrBayes*, *BEAST*, *RevBayes*.
 

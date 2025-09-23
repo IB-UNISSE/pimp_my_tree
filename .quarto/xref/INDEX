@@ -28,5 +28,11 @@
   },
   "chapters/ejercicios.qmd": {
     "ejercicios.html": "d0a1e26b"
+  },
+  "chapters/r_markdown.qmd": {
+    "r_markdown.html": "4c3116fd"
+  },
+  "chapters/literatura.qmd": {
+    "literatura.html": "fe9662c0"
   }
 }

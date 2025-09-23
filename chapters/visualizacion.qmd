@@ -8,6 +8,7 @@ format: html
 La **visualización** es clave en el análisis filogenético porque nos permite:
 
 🔎 **Explorar** rápidamente la topología del árbol.\
+🧩 **Manipular** el árbol para **resaltar procesos evolutivos** que podrían explicar su topología.\
 📊 **Comunicar** resultados de manera clara.\
 🖼️ **Generar figuras** listas para publicación.
 

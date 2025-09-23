@@ -28,7 +28,7 @@ ml_p <- ggtree(ml_phylo)
 ml_p
 ```
 
-## 📊 El “data” de un objeto phylo
+## 📊 El “data” de un objeto `phylo`
 
 Cuando cargamos un árbol en R con **ape** lo que tenemos es un objeto de clase `phylo`.\
 Este objeto contiene varias piezas internas:
@@ -76,17 +76,27 @@ Ese `data` incluye columnas como:
 
 -   📐 **angle** → Ángulo de la rama (en layouts circulares o fan).
 
-## 🔗 Integrar metadatos al árbol con `%<+%` (ggtree)
+## 🔗 Integrar metadatos al árbol con el operador `%<+%` de `ggtree`
 
-`%<+%` es el “enchufe” de **ggtree** para **inyectar metadatos** (una tabla) directamente en el árbol, de modo que puedas **pintar, etiquetar y resaltar** usando columnas de esa tabla (p. ej., `Species`, `Genus`, `Locality`, etc.).
+💾 Metadatos para el árbol (qué y para qué)
 
-### 🧠 Idea clave
+A veces necesitamos información extra para cada terminal (muestra) que **no viene en el árbol**:
 
--   El árbol tiene un nombre por tip en su **columna `label`** (la que ves en `ggtree(tr)$data`).
+-   **Asignación taxonómica**: especie, género, clado, área biogeográfica, etc.
 
--   Tu tabla de metadatos tiene una columna con **los mismos nombres** (p. ej., `Sample`).
+-   **Rasgos morfológicos**: presencia/ausencia (0/1), conteos (número de espinas), medidas (mm), etc.
 
--   `%<+%` hace un **left join interno**: empata `label` ↔ la columna de tu tabla y **adjunta** esas columnas al árbol.
+-   **Datos ecológicos**: hábitat, elevación, bioma, etc.
+
+📌 Integrar metadatos al árbol con `%<+%`
+
+Los **metadatos** se integran al gráfico con el operador **`%<+%`**, que funciona como un “enchufe”:
+
+-   **Fusiona por la columna `label`**.
+
+-   Esa columna debe estar en tu **dataframe de metadatos** y debe coincidir exactamente con los nombres de las terminales del árbol (`ml_p$data$label`).
+
+👉 Es decir, el `df` con tus metadatos necesita una columna llamada **`label`**, donde cada valor sea idéntico al nombre de las puntas del árbol.
 
 ✅ Cuándo usar `%<+%`
 
@@ -94,7 +104,7 @@ Ese `data` incluye columnas como:
 
 -   Cuando quieres **evitar** hacer joins manuales con `dplyr` y trabajar de inmediato con `geom_*` de ggtree.
 
-### 🧩 Requisitos mínimos
+🧩 Requisitos mínimos
 
 -   La tabla **debe tener** una columna con **los mismos nombres** que `label` del árbol.
 
@@ -110,7 +120,10 @@ head(df_stenopelmatus)
 #Unir árbol + informacion extra 
 ml_p <- ml_p %<+% df_stenopelmatus
 
-head(ml_p$data[,4:12])
+# Transforma en un data.frame
+ml_df <- ml_p$data
+
+head(ml_df[,4:12])
 ```
 
 ## 🔢 Ver números de nodos
@@ -118,9 +131,8 @@ head(ml_p$data[,4:12])
 ```{r, message=FALSE}
 # ggtree(...)$data expone la tabla interna con columnas como x, y, node, isTip, label
 ggtree(ml_phylo) +
-  geom_tiplab(size = 1.5) +
-  geom_text2(aes(label = node, subset = !isTip),
-             hjust = -0.1, size = 2.7, color = "gray25") 
+  geom_text2(aes(label = node),
+             hjust = -0.1, size = 2.5, color = "gray25") 
 ```
 
 👉 **Tip:** los **números de nodos** no aparecen en el Newick, son generados por R al leer el árbol.
@@ -146,9 +158,16 @@ Ejemplo
 p_rotate_116 <- ggtree(ml_phylo) +
     ggtree::rotate(node = 116) 
 
-# Vista rápida de los dos “paneles” que guarda ggtree internamente (plot y data)
-p_rotate_116[[1]]  # objeto ggplot (la “capa” gráfica lista para imprimir)
-p_rotate_116[[2]]  # ggtree object extendido (incluye $data con coordenadas)
+# ggtree guarda el arbol sin rotar y el rotado en una lista
+# Árbol sin rotar
+p_rotate_116[[1]] + 
+    geom_text2(aes(label = node),
+             hjust = -0.1, size = 2.5, color = "gray25") 
+
+# Árbol rotado
+p_rotate_116[[2]] + 
+    geom_text2(aes(label = node),
+             hjust = -0.1, size = 2.5, color = "gray25")  
 
 # Extraes la tabla resultante tras la rotación
 rotated_df <- p_rotate_116[[2]]$data
@@ -230,7 +249,7 @@ pad_right <- 0.05 * diff(xr)
 
 👉 En pocas líneas: **controlas el espacio visible, evitas recortes y aseguras consistencia en tus figuras.**
 
-```{r}
+```{r, message=FALSE, warning=FALSE, fig.width=8, fig.height=10, dpi=300}
 # obtener el numero de terminales
 ntips_s <- ml_df %>%
     filter(isTip == "TRUE") %>%
@@ -247,23 +266,17 @@ ml_p_adj <- ml_p +
                      expand = c(0, 0)) +
   coord_cartesian(clip = "off") +          # Permitir etiquetas largas fuera del panel
   theme(plot.margin = margin(5.5, 25, 5.5, 5.5)) # Más aire a la derecha
+
+ml_p_adj
 ```
 
-💾 **Guardado rápido (solo ejemplo)**
-
-```{r}
-ggsave(ml_p_adj, file = "../docs/prueba_impresion.png", width = 8, height = 10, dpi = 300)
-```
-
-![](/docs/prueba_impresion.png){fig-align="center" width="8in"}
-
-## 🛡️\*Soportes de nodos
+## 🛡️Soportes de nodos
 
 En un árbol de **Máxima Verosimilitud (ML)**, los nodos internos suelen llevar valores de **bootstrap** que indican **qué tan confiable es cada agrupación**:
 
 -   🔢 Primero podemos **mostrar los valores en crudo** (números en cada nodo).
 
--   ⚫ Después, para figuras más limpias, podemos **resumir gráficamente los soportes**:
+-   ⚫ Después, para figuras más limpias, podemos **resumir gráficamente los soportes** de acuerdo con [Alfaro et al. (2003)](https://doi.org/10.1093/molbev/msg028):
 
     -   **Bootstrap \> 80** → círculos negros (alta confianza).
 
@@ -308,8 +321,7 @@ ml_p_adj
 
 ## 🎨 Etiquetas de las terminales
 
-Hasta ahora solo hemos visto el árbol como **estructura** y hemos manipulado nodos o tamaños.\
-En esta parte vamos a **enriquecerlo con información biológica**:
+Hasta ahora solo hemos visto el árbol como estructura y hemos manipulado nodos o tamaños. En esta parte vamos a enriquecerlo con nuestros **metadatos** —que añadimos en el paso previo con el operador `%<+%` de *ggtree*— para poder representar información extra en el árbol.
 
 -   🔤 Pintar los nombres de las terminales por categorías (ej. *S. apterous*, *S. micropterous*…).
 

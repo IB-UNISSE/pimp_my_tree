@@ -1,5 +1,5 @@
 ---
-title: "TÚNEAME MI ÁRBOL"
+title: "TUNÉAME MI ÁRBOL"
 ---
 
 ![](images/baner-01.png)
@@ -28,7 +28,16 @@ Es necesario contar con **conocimientos básicos de R** y tener instalado **R y 
 Antes de comenzar, asegúrate de tener instalados los siguientes paquetes:
 
 ``` r
-install.packages(c("tidyverse", "ape", "phytools", "patchwork"))
+install.packages(c(
+  # Esenciales y filogenia
+  "tidyverse","ape","phytools","tidytree",
+  # Figuras y anotación
+  "patchwork","gridExtra","ggrepel","ggtext","ggnewscale",
+  # Tiempo geológico
+  "deeptime",
+  # Exportación alta calidad
+  "ragg","svglite","Cairo","systemfonts","textshaping"
+))
 ```
 
 Y desde Bioconductor para **ggtree** y **treeio**:

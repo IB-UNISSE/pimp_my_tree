@@ -65,7 +65,7 @@ class(ml_phylo)
 # [1] "phylo"
 ```
 
-### 2. Árbol bayesiano (BEAST → treedata)edata"
+### 2. Árbol bayesiano (BEAST → treedata)"
 
 ```{r, message=FALSE}
 library(treeio)

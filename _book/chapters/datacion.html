@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Filogenias datadas – TÚNEAME MI ÁRBOL</title>
+<title>Filogenias datadas – TUNÉAME MI ÁRBOL</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -19,6 +19,40 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -32,6 +66,7 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../">
 <link href="../chapters/ejercicios.html" rel="next">
 <link href="../chapters/exportacion.html" rel="prev">
+<link href="../images/logo.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
@@ -68,6 +103,14 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<meta name="description" content="Taller de visualización y personalización de árboles filogenéticos en R con ggtree y ggplot2.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Filogenias datadas – TUNÉAME MI ÁRBOL">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://ib-unisse.github.io/pimp_my_tree/images/logo.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ib-unisse.github.io/pimp_my_tree/">
 
 
 <link rel="stylesheet" href="../styles/styles.css">
@@ -100,7 +143,10 @@ ul.task-list li input[type="checkbox"] {
       <img src="../images/logo.png" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
       </a>
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">TÚNEAME MI ÁRBOL</a> 
+      <a href="../">TUNÉAME MI ÁRBOL</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/IB-UNISSE/pimp_my_tree" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -112,12 +158,17 @@ ul.task-list li input[type="checkbox"] {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">TÚNEAME MI ÁRBOL</span></a>
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">TUNÉAME MI ÁRBOL</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/intro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introducción</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/r_markdown.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">R Markdown</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -155,13 +206,31 @@ ul.task-list li input[type="checkbox"] {
   <a href="../chapters/ejercicios.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ejercicios</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/literatura.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Literatura</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#preparación-de-los-datos" id="toc-preparación-de-los-datos" class="nav-link active" data-scroll-target="#preparación-de-los-datos">🧰 Preparación de los datos</a></li>
+  <li><a href="#el-data-de-un-objeto-treedata" id="toc-el-data-de-un-objeto-treedata" class="nav-link" data-scroll-target="#el-data-de-un-objeto-treedata">📊 El “data” de un objeto <code>treedata</code></a></li>
+  <li><a href="#ajustar-el-lienzo-ejes-límites-y-márgenes" id="toc-ajustar-el-lienzo-ejes-límites-y-márgenes" class="nav-link" data-scroll-target="#ajustar-el-lienzo-ejes-límites-y-márgenes">🖼️ Ajustar el lienzo: ejes, límites y márgenes</a></li>
+  <li><a href="#soportes-de-nodos" id="toc-soportes-de-nodos" class="nav-link" data-scroll-target="#soportes-de-nodos">🛡️Soportes de nodos</a></li>
+  <li><a href="#árbol-datado-con-escala-temporal-y-referencia-estratigráfica" id="toc-árbol-datado-con-escala-temporal-y-referencia-estratigráfica" class="nav-link" data-scroll-target="#árbol-datado-con-escala-temporal-y-referencia-estratigráfica">🕰️ Árbol datado con escala temporal y referencia estratigráfica</a></li>
+  <li><a href="#etiquetas-de-las-terminales" id="toc-etiquetas-de-las-terminales" class="nav-link" data-scroll-target="#etiquetas-de-las-terminales">🎨 Etiquetas de las terminales</a></li>
+  <li><a href="#colorear-ramas-por-la-tasa-molecular" id="toc-colorear-ramas-por-la-tasa-molecular" class="nav-link" data-scroll-target="#colorear-ramas-por-la-tasa-molecular">🌡️ Colorear ramas por la tasa molecular</a></li>
+  <li><a href="#barras-de-incertidumbre-hpd-en-árboles-datados" id="toc-barras-de-incertidumbre-hpd-en-árboles-datados" class="nav-link" data-scroll-target="#barras-de-incertidumbre-hpd-en-árboles-datados">📊 Barras de incertidumbre (HPD) en árboles datados</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/IB-UNISSE/pimp_my_tree/edit/main/chapters/datacion.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/IB-UNISSE/pimp_my_tree/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -185,8 +254,594 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<ul>
+<li><p>En biología evolutiva, no solo nos interesa <strong>cómo</strong> se relacionan las especies, sino también <strong>cuándo</strong> divergieron.</p></li>
+<li><p>Los <strong>árboles datados</strong> estimados con programas como <strong>BEAST</strong> incorporan información temporal (fósiles, tasas de sustitución, calibraciones) para asignar edades a los nodos del árbol.</p></li>
+<li><p>El resultado no es un único valor fijo, sino una <strong>distribución de edades y tasas</strong> que refleja la incertidumbre inherente al proceso evolutivo.</p></li>
+</ul>
+<p>Por eso, los árboles datados suelen incluir:</p>
+<ul>
+<li><p>📏 <strong>Edades de nodos</strong> → reportadas como medianas y con intervalos HPD al 95%.</p></li>
+<li><p>🔄 <strong>Longitudes de rama</strong> → expresadas generalmente en unidades de <strong>tiempo</strong>.</p></li>
+<li><p>⏱️ <strong>Tasas de evolución</strong> → estimadas sobre todo bajo <strong>relojes relajados</strong>.</p></li>
+<li><p>✅ <strong>Soportes posteriores</strong> → probabilidades a posteriori que indican el grado de confianza en cada clado.</p></li>
+</ul>
+<p>En R, al importar un árbol anotado desde BEAST, toda esta información se organiza en el objeto <code>tree$data</code>, que actúa como una tabla con variables clave para analizar, visualizar y anotar el árbol.</p>
+<section id="preparación-de-los-datos" class="level2">
+<h2 class="anchored" data-anchor-id="preparación-de-los-datos">🧰 Preparación de los datos</h2>
+<p>Primero <strong>cargamos los metadatos</strong> de las muestras y renombramos la columna <code>Sample</code> a <code>label</code> para que coincida con las etiquetas de las puntas del árbol (<em>tip labels</em>). Luego <strong>leemos el árbol anotado por BEAST</strong>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(treeio)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggtree)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(deeptime)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Metadata de las muestras</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>df_stenopelmatus <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../docs/stenopelmatus.csv"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">label =</span> Sample)   <span class="co"># renombra Sample → label para que haga match</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_stenopelmatus)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     label    Lat    Long                    Species                    text
+1 CNIN3620 15.649 -92.809 Stenopelmatus_micropterous 40: S. sp. aff. chiapas
+2 CNIN3621 15.649 -92.809 Stenopelmatus_micropterous                        
+3 CNIN3624 15.722 -92.939 Stenopelmatus_macropterous      25: S. sartorianus
+4 CNIN3625 15.722 -92.939 Stenopelmatus_macropterous                        
+5 CNIN3626 15.722 -92.939 Stenopelmatus_macropterous                        
+6 CNIN3630 19.631 -97.009     Stenopelmatus_apterous                        </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Leer el árbol anotado por BEAST</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>beast_tree <span class="ot">&lt;-</span> <span class="fu">read.beast</span>(<span class="st">"../docs/Beast_Stenopelmatinae_cox1.tre"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(beast_tree<span class="sc">@</span>phylo<span class="sc">$</span>tip.label)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "CNIN3620_Cox1" "CNIN3621_Cox1" "CNIN3624_Cox1" "CNIN3625_Cox1"
+[5] "CNIN3626_Cox1" "CNIN3630_Cox1"</code></pre>
+</div>
+</div>
+<p><strong>Normalizamos las etiquetas</strong> del árbol de BEAST eliminando sufijos que no forman parte del identificador de la muestra (por ejemplo, el marcador <strong><code>_Cox1</code></strong> o <strong><code>_Cox1p</code></strong>) y <strong>versiones</strong> agregadas automáticamente (como <strong><code>.1</code>, <code>.2</code></strong>).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Quitar sufijos "_cox1" o "_cox1p" de los tips</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>beast_tree<span class="sc">@</span>phylo<span class="sc">$</span>tip.label <span class="ot">&lt;-</span> beast_tree<span class="sc">@</span>phylo<span class="sc">$</span>tip.label <span class="sc">%&gt;%</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">str_remove</span>(<span class="st">"_Cox1p?$"</span>) <span class="sc">%&gt;%</span>      <span class="co"># quita _Cox1 o _Cox1p</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">str_remove</span>(<span class="st">"</span><span class="sc">\\</span><span class="st">.</span><span class="sc">\\</span><span class="st">d+$"</span>)          <span class="co"># quita punto y dígitos al final (.1, .2, etc.)</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(beast_tree<span class="sc">@</span>phylo<span class="sc">$</span>tip.label)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "CNIN3620" "CNIN3621" "CNIN3624" "CNIN3625" "CNIN3626" "CNIN3630"</code></pre>
+</div>
+</div>
+<p>Esta limpieza garantiza que los nombres en <code>label</code> y en los <em>tip labels</em> del árbol <strong>coincidan 1:1</strong>, lo cual es imprescindible para <strong>fusionar metadatos al árbol</strong> (p.&nbsp;ej., con <code>%&lt;+%</code> en <code>ggtree</code>) y evitar empates fallidos o duplicados.</p>
+</section>
+<section id="el-data-de-un-objeto-treedata" class="level2">
+<h2 class="anchored" data-anchor-id="el-data-de-un-objeto-treedata">📊 El “data” de un objeto <code>treedata</code></h2>
+<p>Para explorar y anotar un árbol datado, primero <strong>anclamos el eje temporal</strong> al presente (0) desplazando el árbol por la <strong>edad de la raíz</strong>; así el tiempo queda en [-root_age, 0]. Luego integramos los <strong>metadatos</strong> de las muestras y extraemos <code>beast_p$data</code> en <code>beast_df</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1) Graficar el árbol BEAST + agregar metadatos por 'label'</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>beast_p <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(beast_tree, <span class="at">size =</span> <span class="fl">1.3</span>) <span class="sc">%&lt;+%</span> df_stenopelmatus</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Anclar el eje temporal: presente en 0, pasado hacia la izquierda</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># revts() re-ubica x para que max(x) = 0 (no cambia Y ni rota el árbol)</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>beast_p <span class="ot">&lt;-</span> <span class="fu">revts</span>(beast_p)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Extraer la tabla interna del plot, contiene coordenadas (-x, y)</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>beast_df <span class="ot">&lt;-</span> beast_p<span class="sc">$</span>data</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspeccionar los nombres de columnas disponibles para mapear/visualizar</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(beast_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "parent"            "node"              "branch.length"    
+ [4] "label"             "CAheight_0.95_HPD" "CAheight_mean"    
+ [7] "CAheight_median"   "CAheight_range"    "height"           
+[10] "height_0.95_HPD"   "height_median"     "height_range"     
+[13] "length"            "length_0.95_HPD"   "length_median"    
+[16] "length_range"      "posterior"         "rate"             
+[19] "rate_0.95_HPD"     "rate_median"       "rate_range"       
+[22] "isTip"             "x"                 "y"                
+[25] "branch"            "angle"             "Lat"              
+[28] "Long"              "Species"           "text"             </code></pre>
+</div>
+</div>
+<section id="campos-principales-en-treedata" class="level3">
+<h3 class="anchored" data-anchor-id="campos-principales-en-treedata">📑 Campos principales en <code>tree$data</code></h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Columna</th>
+<th>Qué representa</th>
+<th>Notas prácticas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CAheight_0.95_HPD</code></td>
+<td>Intervalo <strong>HPD 95%</strong> de la edad (CA)</td>
+<td>Rango de credibilidad bayesiano para la edad de ese nodo bajo el método CA.</td>
+</tr>
+<tr class="even">
+<td><code>CAheight_mean</code></td>
+<td>Edad del nodo (método <strong>Common Ancestor</strong>, media)</td>
+<td>“CA” proviene de <strong>Common Ancestor heights</strong> (opción de TreeAnnotator). Ajusta edades para ser consistentes entre clados al resumir muchas muestras de árboles.</td>
+</tr>
+<tr class="odd">
+<td><code>CAheight_median</code></td>
+<td>Edad del nodo (CA, mediana)</td>
+<td>Métrica robusta para reportar edad de clados.</td>
+</tr>
+<tr class="even">
+<td><code>CAheight_range</code></td>
+<td>Rango min–max (CA)</td>
+<td>Útil como referencia rápida; prefiere HPD para reportes.</td>
+</tr>
+<tr class="odd">
+<td><code>height</code></td>
+<td>Edad del nodo (método estándar de TreeAnnotator)</td>
+<td>Si <strong>no</strong> usaste “CA heights”, esta suele ser la edad principal.</td>
+</tr>
+<tr class="even">
+<td><code>height_0.95_HPD</code></td>
+<td>HPD 95% de la edad (no-CA)</td>
+<td>El intervalo de credibilidad más usado en figuras y tablas.</td>
+</tr>
+<tr class="odd">
+<td><code>height_median</code></td>
+<td>Edad (mediana)</td>
+<td>Igual que arriba, pero explícita la mediana del resumen.</td>
+</tr>
+<tr class="even">
+<td><code>height_range</code></td>
+<td>Rango min–max (no-CA)</td>
+<td>Referencia rápida; reporta HPD en manuscritos.</td>
+</tr>
+<tr class="odd">
+<td><code>length</code></td>
+<td>Longitud de rama (resumen)</td>
+<td>Suele ser la misma magnitud que <code>branch.length</code> pero <strong>resumida</strong> (media/mediana) por TreeAnnotator sobre el conjunto de árboles.</td>
+</tr>
+<tr class="even">
+<td><code>length_0.95_HPD</code></td>
+<td>HPD 95% de la longitud de rama</td>
+<td>Incertidumbre por rama (muy útil con reloj relajado).</td>
+</tr>
+<tr class="odd">
+<td><code>length_median</code></td>
+<td>Longitud de rama (mediana)</td>
+<td>En árboles datados: tiempo de rama; en no calibrados: sustituciones por sitio.</td>
+</tr>
+<tr class="even">
+<td><code>length_range</code></td>
+<td>Rango min–max de la longitud</td>
+<td>Exploratorio.</td>
+</tr>
+<tr class="odd">
+<td><code>posterior</code></td>
+<td><strong>Probabilidad posterior</strong> del clado</td>
+<td>Soporte de clado (0–1). Muy usado para colorear o filtrar nodos.</td>
+</tr>
+<tr class="even">
+<td><code>rate</code></td>
+<td>Tasa molecular de sustituciones por sitio/tiempo.</td>
+<td>Solo si usaste <strong>reloj relajado</strong>: tasa específica de la rama (multiplicador respecto a la media). En reloj estricto, esta columna puede no variar.</td>
+</tr>
+<tr class="odd">
+<td><code>rate_0.95_HPD</code></td>
+<td>HPD 95% de la tasa</td>
+<td>Incertidumbre de la tasa por rama.</td>
+</tr>
+<tr class="even">
+<td><code>rate_median</code></td>
+<td>Tasa (mediana) por rama</td>
+<td>Útil para colorear ramas por tasa estimada.</td>
+</tr>
+<tr class="odd">
+<td><code>rate_range</code></td>
+<td>Rango min–max de la tasa</td>
+<td>Exploratorio.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="ajustar-el-lienzo-ejes-límites-y-márgenes" class="level2">
+<h2 class="anchored" data-anchor-id="ajustar-el-lienzo-ejes-límites-y-márgenes">🖼️ Ajustar el lienzo: ejes, límites y márgenes</h2>
+<p>📐 <strong>Cómo funcionan los ejes en ggtree</strong></p>
+<ul>
+<li><p><strong>Eje X (<code>x</code>)</strong> → representa la <strong>distancia acumulada desde la raíz</strong>.</p>
+<ul>
+<li><p>Si tu árbol es de Máxima Verosimilitud o inferencia bayesiana, X suele ser <strong>sustituciones por sitio</strong>.</p></li>
+<li><p>Si es ultramétrico (ej. BEAST), X puede interpretarse como <strong>tiempo</strong>.</p></li>
+</ul></li>
+<li><p><strong>Eje Y (<code>y</code>)</strong> → es un índice que asigna ggtree automáticamente a cada terminal, de arriba a abajo.</p>
+<ul>
+<li>No es biológico, solo indica la posición vertical de cada taxón.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Rango en X (distancia/tiempo)</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># xr → te dice de dónde a dónde llega el árbol en horizontal.</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>xr <span class="ot">&lt;-</span> <span class="fu">range</span>(beast_df<span class="sc">$</span>x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Rango en Y (posición de tips/nodos)</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co"># yr → te da el número mínimo y máximo de posiciones verticales (básicamente cuántos tips).</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>yr <span class="ot">&lt;-</span> <span class="fu">range</span>(beast_df<span class="sc">$</span>y, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 5% de aire a izquierda/derecha</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>pad_left  <span class="ot">&lt;-</span> <span class="fl">0.05</span> <span class="sc">*</span> <span class="fu">diff</span>(xr)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>pad_right <span class="ot">&lt;-</span> <span class="fl">0.05</span> <span class="sc">*</span> <span class="fu">diff</span>(xr)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>beast_p  <span class="sc">+</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Eje X visible y ajustado</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">name   =</span> <span class="st">"Tiempo antes del presente (Ma)"</span>, <span class="co"># cambia el nombre si es tiempo</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks =</span> <span class="fu">pretty</span>(xr, <span class="at">n =</span> <span class="dv">6</span>),</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">limits =</span> <span class="fu">c</span>(xr[<span class="dv">1</span>] <span class="sc">-</span> pad_left, xr[<span class="dv">2</span>] <span class="sc">+</span> pad_right),</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)  <span class="co"># usamos limits, no expand</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Eje Y visible con ticks</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">name   =</span> <span class="st">"Número de taxa"</span>,</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks =</span> <span class="fu">pretty</span>(yr, <span class="at">n =</span> <span class="dv">5</span>),</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="fl">0.02</span>, <span class="fl">0.04</span>))</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span> </span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Mostrar ticks y líneas (ggtree los oculta por default)</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.line.y  =</span> <span class="fu">element_line</span>(),</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.ticks.y =</span> <span class="fu">element_line</span>(),</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.text.y  =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">8</span>),</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title.y =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>),</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.line.x  =</span> <span class="fu">element_line</span>(),</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.ticks.x =</span> <span class="fu">element_line</span>(),</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.text.x  =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">8</span>),</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title.x =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>)</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>    ) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Scale for y is already present.
+Adding another scale for y, which will replace the existing scale.</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="datacion_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>👉 Para que las <strong>etiquetas no se corten</strong>, el árbol sea <strong>legible</strong> y la figura mantenga proporciones al exportar.</p>
+<p>🔑 Pasos básicos:</p>
+<ul>
+<li><p>📐 Calcular rangos en <code>x</code> y <code>y</code> desde <code>ggtree(tr)$data</code>.</p></li>
+<li><p>➕ Agregar un poco de <strong>aire a la derecha</strong> (<code>pad_x</code>) para las etiquetas.</p></li>
+<li><p>📏 Usar <code>scale_x_continuous</code> y <code>scale_y_continuous</code> con <code>expand=0</code> para fijar límites exacto</p></li>
+<li><p>✂️ <code>coord_cartesian(clip="off")</code> → deja que sobresalgan etiquetas largas.</p></li>
+<li><p>↔︎️ <code>plot.margin</code> → agrega margen extra si se cortan textos.</p></li>
+<li><p>📊 <code>geom_treescale</code> → coloca una barra de escala en coordenadas reales.</p></li>
+</ul>
+<p>👉 En pocas líneas: <strong>controlas el espacio visible, evitas recortes y aseguras consistencia en tus figuras.</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Extraer información de nodos con edades e intervalos HPD </span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>hpd <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(beast_tree) <span class="sc">%&gt;%</span> </span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(node, height, height_0<span class="fl">.95</span>_HPD) <span class="sc">%&gt;%</span>  <span class="co"># Nos quedamos con nodo, edad y HPD95</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    tidyr<span class="sc">::</span><span class="fu">unnest_wider</span>(height_0<span class="fl">.95</span>_HPD, <span class="at">names_sep =</span> <span class="st">"_"</span>) <span class="sc">%&gt;%</span> <span class="co"># Desempaqueta la columna list 'height_0.95_HPD' en dos columnas: _1 (mínimo) y _2 (máximo)</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(height_0<span class="fl">.95</span>_HPD_1), <span class="sc">!</span><span class="fu">is.na</span>(height)) <span class="co"># Filtra para quedarnos solo con nodos internos (los tips no tienen HPD)</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co"># x: toma el máximo valor del límite superior del HPD </span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">max</span>(hpd<span class="sc">$</span>height_0<span class="fl">.95</span>_HPD_2, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Redondea "hacia arriba" al múltiplo de 5 más cercano.</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>hdp_max <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(x <span class="sc">/</span> <span class="dv">5</span>) <span class="sc">*</span> <span class="dv">5</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="co"># obtener el numero de terminales</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>ntips_s <span class="ot">&lt;-</span> beast_df <span class="sc">%&gt;%</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(isTip <span class="sc">==</span> <span class="st">"TRUE"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">nrow</span>()</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Aire extra en X (2% del rango) para no cortar etiquetas</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>pad_x <span class="ot">&lt;-</span> <span class="fl">0.05</span> <span class="sc">*</span> <span class="fu">diff</span>(xr)</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>beast_p_adj <span class="ot">&lt;-</span> beast_p <span class="sc">+</span></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">name   =</span> <span class="st">"Time before present (Ma)"</span>,</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>                     <span class="at">breaks =</span> <span class="sc">-</span><span class="fu">seq</span>(<span class="dv">0</span>, hdp_max, <span class="at">by =</span> <span class="dv">20</span>),  <span class="co"># negativos en el dato</span></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>                     <span class="at">labels =</span> abs,   <span class="co">#pero se ven positivos</span></span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>                     <span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span>hdp_max <span class="sc">-</span> pad_x, xr[<span class="dv">2</span>] <span class="sc">+</span> pad_x),</span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>                     <span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)) <span class="sc">+</span>   <span class="co"># Limites exactos sin padding automático</span></span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">5</span>, ntips_s <span class="sc">+</span> <span class="dv">3</span>),</span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>                     <span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)) <span class="sc">+</span></span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">clip =</span> <span class="st">"off"</span>) <span class="sc">+</span>      <span class="co"># Permitir etiquetas largas fuera del panel</span></span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>     <span class="fu">theme_tree2</span>()  <span class="sc">+</span>   <span class="co"># dibuja la línea del eje, los ticks y los textos del eje X.</span></span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="fl">5.5</span>, <span class="dv">25</span>, <span class="fl">5.5</span>, <span class="fl">5.5</span>), <span class="co"># Más aire a la derecha</span></span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text.x  =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">14</span>, <span class="at">face =</span> <span class="st">"bold"</span>),    <span class="co"># tamaño de letra del eje x</span></span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.title.x =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">15</span>, <span class="at">face =</span> <span class="st">"bold"</span>))    <span class="co"># tamaño de letra del titulo del eje x</span></span>
+<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a>beast_p_adj</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="datacion_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="4200"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="soportes-de-nodos" class="level2">
+<h2 class="anchored" data-anchor-id="soportes-de-nodos">🛡️Soportes de nodos</h2>
+<p>En un árbol <strong>bayesiano</strong> (BEAST, MrBayes), los nodos internos llevan <strong>probabilidades posteriores (PP)</strong> que indican qué tan confiable es cada clado:</p>
+<ul>
+<li><p>Para figuras más limpias, se puede <strong>resumir gráficamente</strong> los soportes con un criterio común en filogenia bayesiana de acuerdo a <a href="https://www.annualreviews.org/content/journals/10.1146/annurev.ecolsys.37.091305.110021?utm_source=chatgpt.com">Alfaro y Holder (2006)</a>:</p>
+<ul>
+<li><p><strong>PP ≥ 0.95</strong> → círculos <strong>negros</strong> (alta confianza).</p></li>
+<li><p><strong>PP 0.90–0.95</strong> → círculos <strong>grises</strong> (confianza moderada).</p></li>
+<li><p><strong>PP &lt; 0.90</strong> → círculos <strong>blancos</strong> (confianza baja).</p></li>
+</ul></li>
+</ul>
+<p>👉 Esto permite pasar de una visualización informativa (números) a una visualización <strong>clara y estética</strong> basada en categorías de soporte.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Puntos por umbral de PP (0–1)</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>beast_p_adj <span class="ot">&lt;-</span> beast_p_adj <span class="sc">+</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Alta: PP ≥ 0.95 → negro</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point2</span>(<span class="fu">aes</span>(<span class="at">subset =</span> <span class="sc">!</span>isTip <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(posterior) <span class="sc">&amp;</span> posterior <span class="sc">&gt;=</span> <span class="fl">0.95</span>),</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>              <span class="at">size =</span> <span class="fl">4.5</span>, <span class="at">shape =</span> <span class="dv">16</span>, <span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Moderada: 0.90–0.95 → gris</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point2</span>(<span class="fu">aes</span>(<span class="at">subset =</span> <span class="sc">!</span>isTip <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(posterior) <span class="sc">&amp;</span> posterior <span class="sc">&gt;=</span> <span class="fl">0.90</span> <span class="sc">&amp;</span> posterior <span class="sc">&lt;</span> <span class="fl">0.95</span>),</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>              <span class="at">size =</span> <span class="fl">4.5</span>, <span class="at">shape =</span> <span class="dv">16</span>, <span class="at">color =</span> <span class="st">"grey40"</span>) <span class="sc">+</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Baja: PP &lt; 0.90 → blanco</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point2</span>(<span class="fu">aes</span>(<span class="at">subset =</span> <span class="sc">!</span>isTip <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(posterior) <span class="sc">&amp;</span> posterior <span class="sc">&lt;</span> <span class="fl">0.90</span>),</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>              <span class="at">size =</span> <span class="fl">4.5</span>, <span class="at">shape =</span> <span class="dv">21</span>, <span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">color =</span> <span class="st">"black"</span>)</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>beast_p_adj</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="datacion_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="4200"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="árbol-datado-con-escala-temporal-y-referencia-estratigráfica" class="level2">
+<h2 class="anchored" data-anchor-id="árbol-datado-con-escala-temporal-y-referencia-estratigráfica">🕰️ Árbol datado con escala temporal y referencia estratigráfica</h2>
+<ul>
+<li><p>Para facilitar la lectura cronológica del árbol, añadimos dos elementos:</p>
+<ol type="1">
+<li><p><strong>Faja geológica</strong> al pie del gráfico (eras, períodos y epochs) usando <code>deeptime::coord_geo()</code>. Esto da un contexto estratigráfico claro para interpretar las <strong>edades de divergencia</strong>.</p></li>
+<li><p><strong>Líneas verticales punteadas</strong> en los <strong>límites de los epochs</strong>, alineadas con el eje temporal (0 en el presente y valores negativos hacia el pasado).<br>
+Estas guías ayudan a ubicar rápidamente cada nodo respecto a cambios geológicos mayores.</p></li>
+</ol></li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Límites de epochs (Ma) en eje negativo --------------------------------</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># deeptime::epochs trae min_age/max_age (Ma). Convertimos a eje negativo (pasado &lt; 0).</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>epochs_df <span class="ot">&lt;-</span> deeptime<span class="sc">::</span>epochs <span class="sc">%&gt;%</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(min_age, max_age)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>epoch_limits <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(<span class="fu">c</span>(<span class="sc">-</span>epochs_df<span class="sc">$</span>min_age, <span class="sc">-</span>epochs_df<span class="sc">$</span>max_age, <span class="dv">0</span>)))</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>beast_p_adj <span class="ot">&lt;-</span> beast_p_adj <span class="sc">+</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>     <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> epoch_limits,</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>, <span class="at">color =</span> <span class="st">"grey70"</span>) <span class="sc">+</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_geo</span>(</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">dat   =</span> <span class="fu">list</span>(<span class="st">"epochs"</span>, <span class="st">"periods"</span>, <span class="st">"eras"</span>),   <span class="co"># tres niveles</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">pos   =</span> <span class="fu">list</span>(<span class="st">"b"</span>, <span class="st">"b"</span>, <span class="st">"b"</span>),                 <span class="co"># colocar en la parte inferior</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">neg   =</span> <span class="cn">TRUE</span>,                                 <span class="co"># tiempo negativo hacia el pasado</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">abbrv =</span> <span class="fu">list</span>(<span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>)              <span class="co"># abreviados: epochs/periods; eras completas</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>beast_p_adj</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="datacion_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="4200"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="etiquetas-de-las-terminales" class="level2">
+<h2 class="anchored" data-anchor-id="etiquetas-de-las-terminales">🎨 Etiquetas de las terminales</h2>
+<p>En esta parte vamos a enriquecerlo con nuestros <strong>metadatos</strong> —que añadimos en el paso previo con el operador <code>%&lt;+%</code> de <em>ggtree</em>— para poder representar información extra en el árbol.</p>
+<ul>
+<li>🔤 Pintar los nombres de las terminales por categorías (ej. <em>S. apterous</em>, <em>S. micropterous</em>…).</li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Paleta por categoría funcional (ajústala si quieres)</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>pal <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Stenopelmatus_apterous"</span>     <span class="ot">=</span> <span class="st">"#56ae6c"</span>,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Stenopelmatus_micropterous"</span> <span class="ot">=</span> <span class="st">"#a24f99"</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Stenopelmatus_macropterous"</span> <span class="ot">=</span> <span class="st">"#af953c"</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Ammopelmatus_apterous"</span>     <span class="ot">=</span> <span class="st">"#6971c9"</span>,</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Outgroup"</span>        <span class="ot">=</span> <span class="st">"#ba4a4f"</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>beast_p_adj <span class="ot">&lt;-</span> beast_p_adj <span class="sc">+</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tiplab</span>(</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">fill =</span> Species, <span class="at">label =</span> label),  <span class="co"># fill por especie</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"grey15"</span>,</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">geom =</span> <span class="st">"label"</span>,                      <span class="co"># cajita detrás del texto</span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">label.size =</span> <span class="dv">0</span>,                      <span class="co"># sin borde en la cajita</span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">label.padding =</span> <span class="fu">unit</span>(<span class="fl">0.12</span>, <span class="st">"lines"</span>), <span class="co"># relleno interno de la cajita</span></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">2.6</span>,</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">offset =</span> <span class="fl">0.003</span>,</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">show.legend =</span> <span class="cn">TRUE</span></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> pal,</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">na.value =</span> <span class="st">"black"</span>,</span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>    <span class="co"># orden explícito de los grupos</span></span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks =</span> <span class="fu">c</span>(<span class="st">"Ammopelmatus_apterous"</span>,</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>               <span class="st">"Stenopelmatus_apterous"</span>, </span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>               <span class="st">"Stenopelmatus_macropterous"</span>,</span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>               <span class="st">"Stenopelmatus_micropterous"</span>,</span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>               <span class="st">"Outgroup"</span>),</span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="at">Ammopelmatus_apterous =</span> <span class="fu">expression</span>(<span class="fu">bolditalic</span>(<span class="st">"A. apterous"</span>)),</span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>               <span class="at">Stenopelmatus_apterous =</span> <span class="fu">expression</span>(<span class="fu">bolditalic</span>(<span class="st">"S. apterous"</span>)),</span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>               <span class="at">Stenopelmatus_macropterous =</span> <span class="fu">expression</span>(<span class="fu">bolditalic</span>(<span class="st">"S. macropterous"</span>)),</span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>               <span class="at">Stenopelmatus_micropterous =</span> <span class="fu">expression</span>(<span class="fu">bolditalic</span>(<span class="st">"S. micropterous"</span>)),</span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>               <span class="at">Outgroup =</span> <span class="fu">expression</span>(<span class="fu">bold</span>(<span class="st">"Outgroup"</span>)))) <span class="sc">+</span></span>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">fill =</span> <span class="fu">guide_legend</span>(</span>
+<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Species"</span>,</span>
+<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a>    <span class="co"># símbolo cuadrado, sin letra y un poco más pequeño para que el gap sea menor</span></span>
+<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">override.aes =</span> <span class="fu">list</span>(<span class="at">shape =</span> <span class="dv">15</span>, <span class="at">size =</span> <span class="dv">4</span>, <span class="at">label =</span> <span class="cn">NULL</span>, <span class="at">colour =</span> <span class="cn">NA</span>, <span class="at">stroke =</span> <span class="dv">0</span>),</span>
+<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">label.hjust =</span> <span class="dv">0</span>, <span class="at">title.hjust =</span> <span class="dv">0</span>)) <span class="sc">+</span></span>
+<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position      =</span> <span class="fu">c</span>(<span class="fl">0.02</span>, <span class="fl">0.98</span>),</span>
+<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.justification =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"top"</span>),</span>
+<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.background    =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">color =</span> <span class="st">"white"</span>),</span>
+<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a>              <span class="co"># menos espacio entre key y texto</span></span>
+<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.title         =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">16</span>, <span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.text          =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">14</span>, <span class="at">margin =</span> <span class="fu">margin</span>(<span class="at">l =</span> <span class="dv">0</span>))</span>
+<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a>beast_p_adj</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="datacion_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="4200"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="colorear-ramas-por-la-tasa-molecular" class="level2">
+<h2 class="anchored" data-anchor-id="colorear-ramas-por-la-tasa-molecular">🌡️ Colorear ramas por la tasa molecular</h2>
+<ul>
+<li><p>En un análisis de BEAST con <strong>reloj relajado</strong>, cada rama puede tener una <strong>tasa de sustitución distinta</strong> (subs/sitio/tiempo).</p></li>
+<li><p>Colorear el árbol con la paleta <em>viridis</em> permite visualizar qué linajes evolucionan <strong>más lento</strong> (azules/oscuros) o <strong>más rápido</strong> (amarillos/claros) a nivel molecular, resaltando la heterogeneidad en la velocidad de acumulación de mutaciones.</p></li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Rango de tasas sin considerar el valor de la raíz = 1 </span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>rate_rng <span class="ot">&lt;-</span> <span class="fu">range</span>(beast_p<span class="sc">$</span>data<span class="sc">$</span>rate[beast_p<span class="sc">$</span>data<span class="sc">$</span>rate <span class="sc">!=</span> <span class="dv">1</span>], <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Árbol con ramas coloreadas por tasa molecular</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>beast_p_rate <span class="ot">&lt;-</span> beast_p_adj <span class="sc">+</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">color =</span> rate) <span class="sc">+</span>   <span class="co"># asigna el color al valor de 'rate' por rama</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_color_viridis_c</span>(</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">limits   =</span> rate_rng,   <span class="co"># recorta la escala ignorando la raíz = 1 </span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">na.value =</span> <span class="st">"grey80"</span>,   <span class="co"># color neutro para valores faltantes</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">name     =</span> <span class="st">"Rate"</span>)      <span class="co"># título de la leyenda</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualizar</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>beast_p_rate</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="datacion_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="4200"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="barras-de-incertidumbre-hpd-en-árboles-datados" class="level2">
+<h2 class="anchored" data-anchor-id="barras-de-incertidumbre-hpd-en-árboles-datados">📊 Barras de incertidumbre (HPD) en árboles datados</h2>
+<p>En los árboles datados obtenidos con <strong>BEAST</strong>, además de las edades estimadas de los nodos, es fundamental mostrar la <strong>incertidumbre asociada</strong>.<br>
+Las barras HPD (<em>Highest Posterior Density</em>) al 95% representan el rango de edades más creíble para cada divergencia según la inferencia bayesiana.</p>
+<p>Visualizar estas barras junto con la filogenia:</p>
+<ul>
+<li><p>Da una idea clara de la <strong>precisión temporal</strong> de las estimaciones.</p></li>
+<li><p>Permite identificar clados con <strong>mayor incertidumbre</strong> en comparación con otros.</p></li>
+<li><p>Es una práctica estándar en publicaciones, ya que comunica tanto el valor puntual (mediana) como el intervalo de credibilidad.</p></li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Extraer coordenadas Y de cada nodo a partir del objeto gráfico ---------------</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>coords <span class="ot">&lt;-</span> beast_p_adj <span class="sc">%&gt;%</span> </span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(node, y)   <span class="co"># Cada nodo tiene asignada una coordenada 'y' en la gráfica</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Unir coordenadas Y con las edades HPD de cada nodo ---------------------------</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>hpddf <span class="ot">&lt;-</span> <span class="fu">left_join</span>(coords, hpd, <span class="at">by =</span> <span class="st">"node"</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Dibujar barras horizontales representando los intervalos HPD -----------------</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>beast_p_adj <span class="sc">+</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_segment</span>(</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">data =</span> hpddf,</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>        <span class="fu">aes</span>(<span class="at">x =</span> height_0<span class="fl">.95</span>_HPD_1 <span class="sc">*</span> <span class="sc">-</span><span class="dv">1</span>,      <span class="co"># Límite inferior de la barra (invertido a negativo para el eje tiempo)</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>            <span class="at">xend =</span> height_0<span class="fl">.95</span>_HPD_2 <span class="sc">*</span> <span class="sc">-</span><span class="dv">1</span>,   <span class="co"># Límite superior de la barra</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>            <span class="at">y    =</span> y, </span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>            <span class="at">yend =</span> y),       <span class="co"># Mantiene la barra horizontal a la altura del nodo</span></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>        <span class="at">linewidth =</span> <span class="dv">4</span>,       <span class="co"># Grosor de la barra</span></span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>        <span class="at">alpha     =</span> <span class="fl">0.3</span>,     <span class="co"># Transparencia</span></span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>        <span class="at">color     =</span> <span class="st">"red"</span>    <span class="co"># Color de las barras HPD</span></span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>    )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="datacion_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="4200"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="barras-hpd-en-nodos-clave" class="level3">
+<h3 class="anchored" data-anchor-id="barras-hpd-en-nodos-clave">🎯 Barras HPD en nodos clave</h3>
+<p>En algunos casos, mostrar todas las barras HPD del árbol puede generar <strong>saturación visual</strong> y dificultar la interpretación.<br>
+Una alternativa útil es <strong>resaltar únicamente los nodos de interés biológico o evolutivo</strong>, como los que marcan orígenes de clados principales.</p>
+<p>👉 Aquí destacamos cuatro nodos clave en la historia de <strong>Stenopelmatinae</strong>, mostrando sus intervalos de credibilidad (HPD 95%) y la mediana de sus edades estimadas:</p>
+<ul>
+<li><p><strong>Nodo 98</strong>: raíz (117.16–80.13 Ma; mediana 97.52 Ma).</p></li>
+<li><p><strong>Nodo 99</strong>: origen de Stenopelmatinae (65.24–33.06 Ma; mediana 48.60 Ma).</p></li>
+<li><p><strong>Nodo 114</strong>: origen del clado mesoamericano de <em>Stenopelmatus</em> (56.13–28.49 Ma; mediana 41.63 Ma).</p></li>
+<li><p><strong>Nodo 148</strong>: divergencia entre grupos <em>faulkneri</em> y <em>talpa</em> (≈47–23 Ma).</p></li>
+</ul>
+<p>Esto permite enfocar la atención en los eventos macroevolutivos más relevantes, manteniendo el gráfico limpio y comprensible.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Nodos de interés y etiquetas en inglés</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>nodes_target <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">node =</span> <span class="fu">c</span>(<span class="dv">98</span>, <span class="dv">99</span>, <span class="dv">114</span>, <span class="dv">148</span>),</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">label_node =</span> <span class="fu">c</span>(<span class="st">""</span>,</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Origin of Stenopelmatinae"</span>,</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Mesoamerican Stenopelmatus clade"</span>,</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Faulkneri vs. Talpa divergence"</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 1) Extraer HPD y mediana SOLO para esos nodos</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>hpd_sel <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(beast_tree) <span class="sc">%&gt;%</span> </span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(node, height, height_0<span class="fl">.95</span>_HPD, height_median) <span class="sc">%&gt;%</span> </span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">unnest_wider</span>(height_0<span class="fl">.95</span>_HPD, <span class="at">names_sep =</span> <span class="st">"_"</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(node <span class="sc">%in%</span> nodes_target<span class="sc">$</span>node, <span class="sc">!</span><span class="fu">is.na</span>(height_0<span class="fl">.95</span>_HPD_1))</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) Coordenadas Y desde el plot</span></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>coords_sel <span class="ot">&lt;-</span> beast_p_adj<span class="sc">$</span>data <span class="sc">%&gt;%</span> </span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(node, y) <span class="sc">%&gt;%</span> </span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(node <span class="sc">%in%</span> nodes_target<span class="sc">$</span>node)</span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a><span class="co"># 3) Unir todo + etiquetas</span></span>
+<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a>hpddf_sel <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">left_join</span>(coords_sel, hpd_sel, <span class="at">by =</span> <span class="st">"node"</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">left_join</span>(nodes_target, <span class="at">by =</span> <span class="st">"node"</span>)</span>
+<span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a><span class="co"># 4) Graficar con barras HPD, mediana y etiquetas</span></span>
+<span id="cb17-27"><a href="#cb17-27" aria-hidden="true" tabindex="-1"></a>beast_p_focus <span class="ot">&lt;-</span> beast_p_adj <span class="sc">+</span></span>
+<span id="cb17-28"><a href="#cb17-28" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Barras HPD (turquesa claro)</span></span>
+<span id="cb17-29"><a href="#cb17-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(</span>
+<span id="cb17-30"><a href="#cb17-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> hpddf_sel,</span>
+<span id="cb17-31"><a href="#cb17-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> <span class="sc">-</span>height_0<span class="fl">.95</span>_HPD_1, <span class="at">xend =</span> <span class="sc">-</span>height_0<span class="fl">.95</span>_HPD_2, <span class="at">y =</span> y, <span class="at">yend =</span> y),</span>
+<span id="cb17-32"><a href="#cb17-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="dv">4</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>, <span class="at">color =</span> <span class="st">"#48AAAD"</span></span>
+<span id="cb17-33"><a href="#cb17-33" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb17-34"><a href="#cb17-34" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Etiquetas con los nombres de clados/eventos</span></span>
+<span id="cb17-35"><a href="#cb17-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_label</span>(</span>
+<span id="cb17-36"><a href="#cb17-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> hpddf_sel,</span>
+<span id="cb17-37"><a href="#cb17-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> <span class="sc">-</span>height_median, <span class="at">y =</span> y, <span class="at">label =</span> label_node),</span>
+<span id="cb17-38"><a href="#cb17-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="dv">1</span>, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.4</span>,</span>
+<span id="cb17-39"><a href="#cb17-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">6</span>, <span class="at">label.size =</span> <span class="dv">0</span>, </span>
+<span id="cb17-40"><a href="#cb17-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> scales<span class="sc">::</span><span class="fu">alpha</span>(<span class="st">"white"</span>, <span class="fl">0.15</span>),</span>
+<span id="cb17-41"><a href="#cb17-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#016064"</span></span>
+<span id="cb17-42"><a href="#cb17-42" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb17-43"><a href="#cb17-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-44"><a href="#cb17-44" aria-hidden="true" tabindex="-1"></a>beast_p_focus</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="datacion_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="4200"></p>
+</figure>
+</div>
+</div>
+</div>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -623,4 +1278,4 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 
 
 
-</body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/IB-UNISSE/pimp_my_tree/edit/main/chapters/datacion.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/IB-UNISSE/pimp_my_tree/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Ejercicios – TÚNEAME MI ÁRBOL</title>
+<title>Ejercicios – TUNÉAME MI ÁRBOL</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -30,7 +30,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../chapters/literatura.html" rel="next">
 <link href="../chapters/datacion.html" rel="prev">
+<link href="../images/logo.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
@@ -67,6 +69,14 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<meta name="description" content="Taller de visualización y personalización de árboles filogenéticos en R con ggtree y ggplot2.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Ejercicios – TUNÉAME MI ÁRBOL">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://ib-unisse.github.io/pimp_my_tree/images/logo.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ib-unisse.github.io/pimp_my_tree/">
 
 
 <link rel="stylesheet" href="../styles/styles.css">
@@ -99,7 +109,10 @@ ul.task-list li input[type="checkbox"] {
       <img src="../images/logo.png" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
       </a>
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">TÚNEAME MI ÁRBOL</a> 
+      <a href="../">TUNÉAME MI ÁRBOL</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/IB-UNISSE/pimp_my_tree" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -111,12 +124,17 @@ ul.task-list li input[type="checkbox"] {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">TÚNEAME MI ÁRBOL</span></a>
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">TUNÉAME MI ÁRBOL</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/intro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introducción</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/r_markdown.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">R Markdown</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -154,13 +172,24 @@ ul.task-list li input[type="checkbox"] {
   <a href="../chapters/ejercicios.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Ejercicios</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/literatura.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Literatura</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#ejercicio-árbol-enraizado-a-b-c-d-outgroup-no-ultramétrico" id="toc-ejercicio-árbol-enraizado-a-b-c-d-outgroup-no-ultramétrico" class="nav-link active" data-scroll-target="#ejercicio-árbol-enraizado-a-b-c-d-outgroup-no-ultramétrico">Ejercicio — Árbol enraizado (A, B, C; D outgroup), no ultramétrico</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/IB-UNISSE/pimp_my_tree/edit/main/chapters/ejercicios.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/IB-UNISSE/pimp_my_tree/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -184,8 +213,53 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="ejercicio-árbol-enraizado-a-b-c-d-outgroup-no-ultramétrico" class="level2">
+<h2 class="anchored" data-anchor-id="ejercicio-árbol-enraizado-a-b-c-d-outgroup-no-ultramétrico">Ejercicio — Árbol enraizado (A, B, C; D outgroup), no ultramétrico</h2>
+<section id="en-formato-newick" class="level3">
+<h3 class="anchored" data-anchor-id="en-formato-newick">1) En formato Newick:</h3>
+<p>Escribe un árbol <strong>enraizado</strong>, <strong>no ultramétrico</strong>, con 4 taxones <strong>A, B, C</strong> y <strong>D</strong> como <strong>outgroup</strong>.</p>
+<p>Incluye <strong>longitudes de rama en centímetros</strong> y <strong>soportes</strong> en los <strong>nodos internos</strong>.</p>
+<p><strong>Datos:</strong></p>
+<ul>
+<li><p><strong>Longitudes de ramas (cm)</strong></p>
+<ul>
+<li><p>Puntas: <strong>A = 4</strong>, <strong>B = 2</strong>, <strong>C = 5</strong>, <strong>D = 6</strong></p></li>
+<li><p>Internas: <strong>(A,B) = 2</strong>, <strong>((A,B),C) = 2</strong></p></li>
+</ul></li>
+<li><p><strong>Soportes (bootstrap)</strong></p>
+<ul>
+<li><p>Nodo <strong>(A,B)</strong>: <strong>95</strong></p></li>
+<li><p>Nodo <strong>((A,B),C)</strong>: <strong>90</strong></p></li>
+</ul></li>
+</ul>
+</section>
+<section id="ahora-dibújalo-a-mano-en-cm" class="level3">
+<h3 class="anchored" data-anchor-id="ahora-dibújalo-a-mano-en-cm">2) Ahora dibújalo a mano en cm:</h3>
+<p>Con una regla, traza cada rama exactamente con su longitud en <strong>centímetros</strong>.</p>
+<p>Añade una <strong>barra de escala</strong> que diga: <strong>“1 unidad = 1 cm”</strong>.</p>
+</section>
+<section id="ahora-en-r-exporta-el-árbol-en-formato-newick-y-dibújalo-con-ggtree." class="level3">
+<h3 class="anchored" data-anchor-id="ahora-en-r-exporta-el-árbol-en-formato-newick-y-dibújalo-con-ggtree.">3) Ahora en R: exporta el árbol en formato Newick y dibújalo con ggtree.</h3>
+</section>
+<section id="genera-una-tabla-.csv-con-metadatos-y-úsalos-en-el-plot." class="level3">
+<h3 class="anchored" data-anchor-id="genera-una-tabla-.csv-con-metadatos-y-úsalos-en-el-plot.">4) Genera una tabla .csv con metadatos y úsalos en el plot.</h3>
+<p><strong>Requisito:</strong> la tabla debe tener columnas <code>label</code>, <code>genero</code>, <code>especie</code>, <code>grupo</code>, y debe <strong>coincidir</strong> con el árbol (labels A–D).</p>
+<ul>
+<li><p>A — <em>Dahlia pinnata</em> — planta con flor</p></li>
+<li><p>B — <em>Rosa chinensis</em> — planta con flor</p></li>
+<li><p>C — <em>Pinus cembroides</em> — conífera</p></li>
+<li><p>D — <em>Pteridium aquilinum</em> — helecho</p></li>
+</ul>
+</section>
+<section id="cambia-nombres-de-terminales-por-sus-nombres-científicos-y-resalta-clados-por-el-grupo-al-que-pertenecen" class="level3">
+<h3 class="anchored" data-anchor-id="cambia-nombres-de-terminales-por-sus-nombres-científicos-y-resalta-clados-por-el-grupo-al-que-pertenecen">5) Cambia nombres de terminales por sus nombres científicos y resalta clados por el grupo al que pertenecen</h3>
+</section>
+<section id="agrega-el-soporte-a-los-nodos" class="level3">
+<h3 class="anchored" data-anchor-id="agrega-el-soporte-a-los-nodos">6) Agrega el soporte a los nodos</h3>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -612,6 +686,9 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../chapters/literatura.html" class="pagination-link" aria-label="Literatura">
+        <span class="nav-page-text"><span class="chapter-title">Literatura</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->
@@ -619,4 +696,4 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 
 
 
-</body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/IB-UNISSE/pimp_my_tree/edit/main/chapters/ejercicios.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/IB-UNISSE/pimp_my_tree/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

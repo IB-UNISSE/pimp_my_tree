@@ -14,7 +14,7 @@
     "href": "index.html#paquetería-necesaria-en-r",
     "title": "TUNÉAME MI ÁRBOL",
     "section": "",
-    "text": "install.packages(c(\"tidyverse\", \"ape\", \"phytools\", \"patchwork\", \"stringr\", \"deeptime\"))\n\nif (!require(\"BiocManager\", quietly = TRUE))\n    install.packages(\"BiocManager\")\n\nBiocManager::install(c(\"ggtree\", \"treeio\"))",
+    "text": "install.packages(c(\n  # Esenciales y filogenia\n  \"tidyverse\",\"ape\",\"phytools\",\"tidytree\",\n  # Figuras y anotación\n  \"patchwork\",\"gridExtra\",\"ggrepel\",\"ggtext\",\"ggnewscale\",\n  # Tiempo geológico\n  \"deeptime\",\n  # Exportación alta calidad\n  \"ragg\",\"svglite\",\"Cairo\",\"systemfonts\",\"textshaping\"\n))\n\nif (!require(\"BiocManager\", quietly = TRUE))\n    install.packages(\"BiocManager\")\n\nBiocManager::install(c(\"ggtree\", \"treeio\"))",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>TUNÉAME MI ÁRBOL</span>"
     ]
@@ -457,6 +457,76 @@
     "text": "📊 Barras de incertidumbre (HPD) en árboles datados\nEn los árboles datados obtenidos con BEAST, además de las edades estimadas de los nodos, es fundamental mostrar la incertidumbre asociada.\nLas barras HPD (Highest Posterior Density) al 95% representan el rango de edades más creíble para cada divergencia según la inferencia bayesiana.\nVisualizar estas barras junto con la filogenia:\n\nDa una idea clara de la precisión temporal de las estimaciones.\nPermite identificar clados con mayor incertidumbre en comparación con otros.\nEs una práctica estándar en publicaciones, ya que comunica tanto el valor puntual (mediana) como el intervalo de credibilidad.\n\n\n# Extraer coordenadas Y de cada nodo a partir del objeto gráfico ---------------\ncoords &lt;- beast_p_adj %&gt;% \n    select(node, y)   # Cada nodo tiene asignada una coordenada 'y' en la gráfica\n\n# Unir coordenadas Y con las edades HPD de cada nodo ---------------------------\nhpddf &lt;- left_join(coords, hpd, by = \"node\")\n\n# Dibujar barras horizontales representando los intervalos HPD -----------------\nbeast_p_adj +\n    geom_segment(\n        data = hpddf,\n        aes(x = height_0.95_HPD_1 * -1,      # Límite inferior de la barra (invertido a negativo para el eje tiempo)\n            xend = height_0.95_HPD_2 * -1,   # Límite superior de la barra\n            y    = y, \n            yend = y),       # Mantiene la barra horizontal a la altura del nodo\n        linewidth = 4,       # Grosor de la barra\n        alpha     = 0.3,     # Transparencia\n        color     = \"red\"    # Color de las barras HPD\n    )\n\n\n\n\n\n\n\n\n\n🎯 Barras HPD en nodos clave\nEn algunos casos, mostrar todas las barras HPD del árbol puede generar saturación visual y dificultar la interpretación.\nUna alternativa útil es resaltar únicamente los nodos de interés biológico o evolutivo, como los que marcan orígenes de clados principales.\n👉 Aquí destacamos cuatro nodos clave en la historia de Stenopelmatinae, mostrando sus intervalos de credibilidad (HPD 95%) y la mediana de sus edades estimadas:\n\nNodo 98: raíz (117.16–80.13 Ma; mediana 97.52 Ma).\nNodo 99: origen de Stenopelmatinae (65.24–33.06 Ma; mediana 48.60 Ma).\nNodo 114: origen del clado mesoamericano de Stenopelmatus (56.13–28.49 Ma; mediana 41.63 Ma).\nNodo 148: divergencia entre grupos faulkneri y talpa (≈47–23 Ma).\n\nEsto permite enfocar la atención en los eventos macroevolutivos más relevantes, manteniendo el gráfico limpio y comprensible.\n\n# Nodos de interés y etiquetas en inglés\nnodes_target &lt;- tibble::tibble(\n  node = c(98, 99, 114, 148),\n  label_node = c(\"\",\n    \"Origin of Stenopelmatinae\",\n    \"Mesoamerican Stenopelmatus clade\",\n    \"Faulkneri vs. Talpa divergence\"\n  )\n)\n\n# 1) Extraer HPD y mediana SOLO para esos nodos\nhpd_sel &lt;- as_tibble(beast_tree) %&gt;% \n  dplyr::select(node, height, height_0.95_HPD, height_median) %&gt;% \n  tidyr::unnest_wider(height_0.95_HPD, names_sep = \"_\") %&gt;% \n  dplyr::filter(node %in% nodes_target$node, !is.na(height_0.95_HPD_1))\n\n# 2) Coordenadas Y desde el plot\ncoords_sel &lt;- beast_p_adj$data %&gt;% \n  dplyr::select(node, y) %&gt;% \n  dplyr::filter(node %in% nodes_target$node)\n\n# 3) Unir todo + etiquetas\nhpddf_sel &lt;- dplyr::left_join(coords_sel, hpd_sel, by = \"node\") %&gt;% \n  dplyr::left_join(nodes_target, by = \"node\")\n\n# 4) Graficar con barras HPD, mediana y etiquetas\nbeast_p_focus &lt;- beast_p_adj +\n  # Barras HPD (turquesa claro)\n  geom_segment(\n    data = hpddf_sel,\n    aes(x = -height_0.95_HPD_1, xend = -height_0.95_HPD_2, y = y, yend = y),\n    linewidth = 4, alpha = 0.5, color = \"#48AAAD\"\n  ) +\n  # Etiquetas con los nombres de clados/eventos\n  geom_label(\n    data = hpddf_sel,\n    aes(x = -height_median, y = y, label = label_node),\n    hjust = 1, vjust = -0.4,\n    size = 6, label.size = 0, \n    fill = scales::alpha(\"white\", 0.15),\n    color = \"#016064\"\n  )\n\nbeast_p_focus",
     "crumbs": [
       "<span class='chapter-number'>9</span>  <span class='chapter-title'>Filogenias datadas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ejercicios.html",
+    "href": "chapters/ejercicios.html",
+    "title": "Ejercicios",
+    "section": "",
+    "text": "Ejercicio — Árbol enraizado (A, B, C; D outgroup), no ultramétrico",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Ejercicios</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ejercicios.html#ejercicio-árbol-enraizado-a-b-c-d-outgroup-no-ultramétrico",
+    "href": "chapters/ejercicios.html#ejercicio-árbol-enraizado-a-b-c-d-outgroup-no-ultramétrico",
+    "title": "Ejercicios",
+    "section": "",
+    "text": "1) En formato Newick:\nEscribe un árbol enraizado, no ultramétrico, con 4 taxones A, B, C y D como outgroup.\nIncluye longitudes de rama en centímetros y soportes en los nodos internos.\nDatos:\n\nLongitudes de ramas (cm)\n\nPuntas: A = 4, B = 2, C = 5, D = 6\nInternas: (A,B) = 2, ((A,B),C) = 2\n\nSoportes (bootstrap)\n\nNodo (A,B): 95\nNodo ((A,B),C): 90\n\n\n\n\n2) Ahora dibújalo a mano en cm:\nCon una regla, traza cada rama exactamente con su longitud en centímetros.\nAñade una barra de escala que diga: “1 unidad = 1 cm”.\n\n\n3) Ahora en R: exporta el árbol en formato Newick y dibújalo con ggtree.\n\n\n4) Genera una tabla .csv con metadatos y úsalos en el plot.\nRequisito: la tabla debe tener columnas label, genero, especie, grupo, y debe coincidir con el árbol (labels A–D).\n\nA — Dahlia pinnata — planta con flor\nB — Rosa chinensis — planta con flor\nC — Pinus cembroides — conífera\nD — Pteridium aquilinum — helecho\n\n\n\n5) Cambia nombres de terminales por sus nombres científicos y resalta clados por el grupo al que pertenecen\n\n\n6) Agrega el soporte a los nodos",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Ejercicios</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/literatura.html",
+    "href": "chapters/literatura.html",
+    "title": "Literatura",
+    "section": "",
+    "text": "Visualización y anotación de árboles",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Literatura</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/literatura.html#visualización-y-anotación-de-árboles",
+    "href": "chapters/literatura.html#visualización-y-anotación-de-árboles",
+    "title": "Literatura",
+    "section": "",
+    "text": "Yu, G., Smith, D. K., Zhu, H., Guan, Y., & Lam, T. T.-Y. (2017). ggtree… Methods in Ecology and Evolution, 8(1), 28–36. DOI: 10.1111/2041-210X.12628.\nYu, G. (2020). Using ggtree to visualize data on tree-like structures. Current Protocols in Bioinformatics, 69(1), e96. DOI: 10.1002/cpbi.96.\nWang, L.-G., Lam, T. T.-Y., Xu, S., et al. (2020). treeio: An R package for phylogenetic tree input and output… Molecular Biology and Evolution, 37(2), 599–603. DOI: 10.1093/molbev/msz240.\nParadis, E., & Schliep, K. (2019). ape 5.0… Bioinformatics, 35(3), 526–528. DOI: 10.1093/bioinformatics/bty633.\nYu, G. (2022/2023). Data Integration, Manipulation and Visualization of Phylogenetic Trees. Chapman & Hall/CRC. Sitio del libro en línea.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Literatura</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/literatura.html#inferencia-filogenética-para-contextualizar-las-figuras",
+    "href": "chapters/literatura.html#inferencia-filogenética-para-contextualizar-las-figuras",
+    "title": "Literatura",
+    "section": "Inferencia filogenética (para contextualizar las figuras)",
+    "text": "Inferencia filogenética (para contextualizar las figuras)\n\nAlfaro, M. E., & Holder, M. T. (2006). The Posterior and the Prior in Bayesian Phylogenetics. Annual Review of Ecology, Evolution, and Systematics, 37, 19–42. DOI: 10.1146/annurev.ecolsys.37.091305.110021.\nAlfaro, M. E., Zoller, S., & Lutzoni, F. (2003). Bayes or Bootstrap? A Simulation Study Comparing the Performance of Bayesian Markov Chain Monte Carlo Sampling and Bootstrapping in Assessing Phylogenetic Confidence. Molecular Biology and Evolution, 20(2), 255–266. DOI: 10.1093/molbev/msg028.\nMinh, B. Q., Schmidt, H. A., Chernomor, O., et al. (2020). IQ-TREE 2… Molecular Biology and Evolution, 37(5), 1530–1534. DOI: 10.1093/molbev/msaa015.\nKozlov, A. M., Darriba, D., Flouri, T., Morel, B., & Stamatakis, A. (2019). RAxML-NG… Bioinformatics, 35(21), 4453–4455. DOI: 10.1093/bioinformatics/btz305.\nRonquist, F., Teslenko, M., van der Mark, P., et al. (2012). MrBayes 3.2… Systematic Biology, 61(3), 539–542. DOI: 10.1093/sysbio/sys029.\nBouckaert, R., Vaughan, T. G., Barido-Sottani, J., et al. (2019). BEAST 2.5… PLOS Computational Biology, 15(4), e1006650. DOI: 10.1371/journal.pcbi.1006650.\nHöhna, S., Landis, M. J., Heath, T. A., et al. (2016). RevBayes… Systematic Biology, 65(4), 726–736. DOI: 10.1093/sysbio/syw021.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Literatura</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/literatura.html#gráficos-en-r-y-bases-para-figuras-reproducibles",
+    "href": "chapters/literatura.html#gráficos-en-r-y-bases-para-figuras-reproducibles",
+    "title": "Literatura",
+    "section": "Gráficos en R y bases para figuras reproducibles",
+    "text": "Gráficos en R y bases para figuras reproducibles\n\nWickham, H. (2016). ggplot2: Elegant Graphics for Data Analysis (2ª ed.). Springer. DOI: 10.1007/978-3-319-24277-4.\nWickham, H., Averick, M., Bryan, J., et al. (2019). Welcome to the tidyverse. Journal of Open Source Software, 4(43), 1686. DOI: 10.21105/joss.01686.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Literatura</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/literatura.html#reproducibilidad-y-redacción-r-markdown",
+    "href": "chapters/literatura.html#reproducibilidad-y-redacción-r-markdown",
+    "title": "Literatura",
+    "section": "Reproducibilidad y redacción (R Markdown)",
+    "text": "Reproducibilidad y redacción (R Markdown)\n\nXie, Y., Allaire, J. J., & Grolemund, G. (2018). R Markdown: The Definitive Guide. CRC Press. En línea: Bookdown\nMarkdown Guide. (s.f.). Markdown Cheat Sheet. Disponible en: markdownguide.org/cheat-sheet.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Literatura</span>"
     ]
   }
 ]

@@ -64,7 +64,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../chapters/exportacion.html" rel="next">
+<link href="../chapters/add_data.html" rel="next">
 <link href="../chapters/visualizacion.html" rel="prev">
 <link href="../images/logo.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js"></script>
@@ -193,12 +193,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/exportacion.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Exportación</span></a>
+  <a href="../chapters/add_data.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Árboles con datos</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/datacion.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Filogenias datadas</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/exportacion.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Exportación</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -378,13 +383,20 @@ Este objeto contiene varias piezas internas:</p>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_stenopelmatus)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>     label    Lat    Long                    Species                    text
+<pre><code>     label    Lat    Long                    Species                    Text
 1 CNIN3620 15.649 -92.809 Stenopelmatus_micropterous 40: S. sp. aff. chiapas
-2 CNIN3621 15.649 -92.809 Stenopelmatus_micropterous                        
+2 CNIN3621 15.649 -92.809 Stenopelmatus_micropterous                    &lt;NA&gt;
 3 CNIN3624 15.722 -92.939 Stenopelmatus_macropterous      25: S. sartorianus
-4 CNIN3625 15.722 -92.939 Stenopelmatus_macropterous                        
-5 CNIN3626 15.722 -92.939 Stenopelmatus_macropterous                        
-6 CNIN3630 19.631 -97.009     Stenopelmatus_apterous                        </code></pre>
+4 CNIN3625 15.722 -92.939 Stenopelmatus_macropterous                    &lt;NA&gt;
+5 CNIN3626 15.722 -92.939 Stenopelmatus_macropterous                    &lt;NA&gt;
+6 CNIN3630 19.631 -97.009     Stenopelmatus_apterous                    &lt;NA&gt;
+    Color Presencia_alas                                      Region
+1   negro             no          Mexico: Chiapas Highlands province
+2   negro             no          Mexico: Chiapas Highlands province
+3 naranja             si          Mexico: Chiapas Highlands province
+4 naranja             si          Mexico: Chiapas Highlands province
+5 naranja             si          Mexico: Chiapas Highlands province
+6    rojo             no Mexico: Transmexican Volcanic Belt province</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Unir árbol + informacion extra </span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>ml_p <span class="ot">&lt;-</span> ml_p <span class="sc">%&lt;+%</span> df_stenopelmatus</span>
@@ -745,60 +757,6 @@ Adding another scale for y, which will replace the existing scale.</code></pre>
 <div>
 <figure class="figure">
 <p><img src="manipulacion_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="2400"></p>
-</figure>
-</div>
-</div>
-</div>
-<ul>
-<li>📌 <strong>Alinear y extender las etiquetas</strong></li>
-</ul>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># pal: tu paleta por especie (ya definida antes)</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>ml_p_adj <span class="sc">+</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>(</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">fill =</span> Species, <span class="at">label =</span> label),  <span class="co"># fill por especie</span></span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"grey15"</span>,</span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">geom =</span> <span class="st">"label"</span>,                      <span class="co"># cajita detrás del texto</span></span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">label.size =</span> <span class="dv">0</span>,                      <span class="co"># sin borde en la cajita</span></span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">label.padding =</span> <span class="fu">unit</span>(<span class="fl">0.12</span>, <span class="st">"lines"</span>), <span class="co"># relleno interno de la cajita</span></span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">2.6</span>,</span>
-<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">offset =</span> <span class="fl">0.003</span>,</span>
-<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">show.legend =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">"dotted"</span>, </span>
-<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">linesize =</span> <span class="fl">0.3</span></span>
-<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(</span>
-<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> pal,</span>
-<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">na.value =</span> <span class="st">"black"</span>,</span>
-<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># orden explícito de los grupos</span></span>
-<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks =</span> <span class="fu">c</span>(<span class="st">"Ammopelmatus_apterous"</span>,</span>
-<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a>               <span class="st">"Stenopelmatus_apterous"</span>, </span>
-<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a>               <span class="st">"Stenopelmatus_macropterous"</span>,</span>
-<span id="cb22-23"><a href="#cb22-23" aria-hidden="true" tabindex="-1"></a>               <span class="st">"Stenopelmatus_micropterous"</span>,</span>
-<span id="cb22-24"><a href="#cb22-24" aria-hidden="true" tabindex="-1"></a>               <span class="st">"Outgroup"</span>),</span>
-<span id="cb22-25"><a href="#cb22-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="at">Ammopelmatus_apterous =</span> <span class="fu">expression</span>(<span class="fu">bolditalic</span>(<span class="st">"A. apterous"</span>)),</span>
-<span id="cb22-26"><a href="#cb22-26" aria-hidden="true" tabindex="-1"></a>               <span class="at">Stenopelmatus_apterous =</span> <span class="fu">expression</span>(<span class="fu">bolditalic</span>(<span class="st">"S. apterous"</span>)),</span>
-<span id="cb22-27"><a href="#cb22-27" aria-hidden="true" tabindex="-1"></a>               <span class="at">Stenopelmatus_macropterous =</span> <span class="fu">expression</span>(<span class="fu">bolditalic</span>(<span class="st">"S. macropterous"</span>)),</span>
-<span id="cb22-28"><a href="#cb22-28" aria-hidden="true" tabindex="-1"></a>               <span class="at">Stenopelmatus_micropterous =</span> <span class="fu">expression</span>(<span class="fu">bolditalic</span>(<span class="st">"S. micropterous"</span>)),</span>
-<span id="cb22-29"><a href="#cb22-29" aria-hidden="true" tabindex="-1"></a>               <span class="at">Outgroup =</span> <span class="fu">expression</span>(<span class="fu">bold</span>(<span class="st">"Outgroup"</span>)))) <span class="sc">+</span></span>
-<span id="cb22-30"><a href="#cb22-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">fill =</span> <span class="fu">guide_legend</span>(</span>
-<span id="cb22-31"><a href="#cb22-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Species"</span>,</span>
-<span id="cb22-32"><a href="#cb22-32" aria-hidden="true" tabindex="-1"></a>    <span class="co"># símbolo cuadrado, sin letra y un poco más pequeño para que el gap sea menor</span></span>
-<span id="cb22-33"><a href="#cb22-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">override.aes =</span> <span class="fu">list</span>(<span class="at">shape =</span> <span class="dv">15</span>, <span class="at">size =</span> <span class="dv">4</span>, <span class="at">label =</span> <span class="cn">NULL</span>, <span class="at">colour =</span> <span class="cn">NA</span>, <span class="at">stroke =</span> <span class="dv">0</span>),</span>
-<span id="cb22-34"><a href="#cb22-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">label.hjust =</span> <span class="dv">0</span>, <span class="at">title.hjust =</span> <span class="dv">0</span>)) <span class="sc">+</span></span>
-<span id="cb22-35"><a href="#cb22-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
-<span id="cb22-36"><a href="#cb22-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position      =</span> <span class="fu">c</span>(<span class="fl">0.02</span>, <span class="fl">0.98</span>),</span>
-<span id="cb22-37"><a href="#cb22-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.justification =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"top"</span>),</span>
-<span id="cb22-38"><a href="#cb22-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.background    =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">color =</span> <span class="st">"white"</span>),</span>
-<span id="cb22-39"><a href="#cb22-39" aria-hidden="true" tabindex="-1"></a>              <span class="co"># menos espacio entre key y texto</span></span>
-<span id="cb22-40"><a href="#cb22-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.title         =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>, <span class="at">face =</span> <span class="st">"bold"</span>),</span>
-<span id="cb22-41"><a href="#cb22-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.text          =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">9</span>, <span class="at">margin =</span> <span class="fu">margin</span>(<span class="at">l =</span> <span class="dv">0</span>))</span>
-<span id="cb22-42"><a href="#cb22-42" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="manipulacion_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="2400"></p>
 </figure>
 </div>
 </div>
@@ -1232,8 +1190,8 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/exportacion.html" class="pagination-link" aria-label="Exportación">
-        <span class="nav-page-text"><span class="chapter-title">Exportación</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/add_data.html" class="pagination-link" aria-label="Árboles con datos">
+        <span class="nav-page-text"><span class="chapter-title">Árboles con datos</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

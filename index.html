@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Dra. Karen López y Dr.&nbsp;Cristian Cervantess">
-<meta name="dcterms.date" content="2025-09-23">
+<meta name="dcterms.date" content="2025-10-12">
 
 <title>TUNÉAME MI ÁRBOL</title>
 <style>
@@ -194,12 +194,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./chapters/exportacion.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Exportación</span></a>
+  <a href="./chapters/add_data.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Árboles con datos</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapters/datacion.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Filogenias datadas</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/exportacion.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Exportación</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -248,7 +253,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">September 23, 2025</p>
+      <p class="date">October 12, 2025</p>
     </div>
   </div>
   
@@ -280,12 +285,14 @@ Es necesario contar con <strong>conocimientos básicos de R</strong> y tener ins
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Esenciales y filogenia</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"tidyverse"</span>,<span class="st">"ape"</span>,<span class="st">"phytools"</span>,<span class="st">"tidytree"</span>,</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Figuras y anotación</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"patchwork"</span>,<span class="st">"gridExtra"</span>,<span class="st">"ggrepel"</span>,<span class="st">"ggtext"</span>,<span class="st">"ggnewscale"</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"patchwork"</span>,<span class="st">"gridExtra"</span>,<span class="st">"ggrepel"</span>,<span class="st">"ggtext"</span>,<span class="st">"ggnewscale"</span>,<span class="st">"ggimage"</span>,</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Tiempo geológico</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"deeptime"</span>,</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Exportación alta calidad</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"ragg"</span>,<span class="st">"svglite"</span>,<span class="st">"Cairo"</span>,<span class="st">"systemfonts"</span>,<span class="st">"textshaping"</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"ragg"</span>,<span class="st">"svglite"</span>,<span class="st">"Cairo"</span>,<span class="st">"systemfonts"</span>,<span class="st">"textshaping"</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Utilidades</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"magick"</span>,<span class="st">"here"</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Y desde Bioconductor para <strong>ggtree</strong> y <strong>treeio</strong>:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(<span class="st">"BiocManager"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>))</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">install.packages</span>(<span class="st">"BiocManager"</span>)</span>

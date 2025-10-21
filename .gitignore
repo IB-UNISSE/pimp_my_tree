@@ -1,2 +1,14 @@
+# R / RStudio
+.RData
+.Rhistory
+.Rproj.user/
+.Ruserdata
+.Rapp.history
+
+# Quarto
+_site/
+_book/
+_freeze/
+.quarto/
+
 /.quarto/
-.Rproj.user

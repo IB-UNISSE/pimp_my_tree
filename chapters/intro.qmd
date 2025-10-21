@@ -13,7 +13,7 @@ Un **árbol filogenético** es una representación gráfica que describe las **r
 
 ## 🌿 ¿Qué representan los árboles filogenéticos?
 
--   🔗 **Relaciones evolutivas:** cómo están relacionadas las especies entre síndefined.
+-   🔗 **Relaciones evolutivas:** cómo están relacionadas las especies entre sí.
 
 -   📏 **Distancia genética:** medida de cambio evolutivo (por ejemplo, el número de sustituciones por sitio).
 

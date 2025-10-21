@@ -27,8 +27,6 @@ format: html
 
 -   **Controlar tamaño y calidad (DPI)** de las imágenes **desde cada chunk**.
 
--   Cargar los paquetes necesarios: `tidyverse`, `ape`, `ggtree`, `treeio`.
-
 ## 🗂️ Estructura mínima sugerida
 
 ```         
@@ -99,3 +97,6 @@ Este encabezado lo utilizaremos en las siguientes secciones:
 
 -   **`dpi=300`**\
     Resolución, 300 dpi es estándar de impresión
+
+-   **`echo = FALSE`** *(opcional, por si la quieres usar)*\
+    Oculta el **código** del chunk y muestra solo la salida/figuras.

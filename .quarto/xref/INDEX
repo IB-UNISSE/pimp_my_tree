@@ -34,5 +34,8 @@
   },
   "chapters/literatura.qmd": {
     "literatura.html": "fe9662c0"
+  },
+  "chapters/add_data.qmd": {
+    "add_data.html": "30837c20"
   }
 }

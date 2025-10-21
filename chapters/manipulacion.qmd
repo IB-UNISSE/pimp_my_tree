@@ -128,7 +128,7 @@ head(ml_df[,4:12])
 
 ## 🔢 Ver números de nodos
 
-```{r, message=FALSE}
+```{r, message=FALSE, warning=FALSE, fig.width=8, fig.height=10, dpi=300}
 # ggtree(...)$data expone la tabla interna con columnas como x, y, node, isTip, label
 ggtree(ml_phylo) +
   geom_text2(aes(label = node),
@@ -153,7 +153,7 @@ ggtree(ml_phylo) +
 
 Ejemplo
 
-```{r}
+```{r, message=FALSE, warning=FALSE, fig.width=8, fig.height=10, dpi=300}
 # Rotar en el nodo 116 
 p_rotate_116 <- ggtree(ml_phylo) +
     ggtree::rotate(node = 116) 
@@ -190,7 +190,7 @@ head(rotated_df, 10)
 
     -   No es biológico, solo indica la posición vertical de cada taxón.
 
-```{r}
+```{r, message=FALSE, warning=FALSE, fig.width=8, fig.height=10, dpi=300}
 # Rango en X (distancia/tiempo)
 # xr → te dice de dónde a dónde llega el árbol en horizontal.
 xr <- range(ml_df$x, na.rm = TRUE)
@@ -255,7 +255,7 @@ ntips_s <- ml_df %>%
     filter(isTip == "TRUE") %>%
     nrow()
 
-# Aire extra en X (2% del rango) para no cortar etiquetas
+# Aire extra en X (5% del rango) para no cortar etiquetas
 pad_x <- 0.05 * diff(xr)
 
 ml_p_adj <- ml_p +
@@ -376,53 +376,6 @@ ml_p_adj +
     size = 2.6,
     offset = 0.003,
     show.legend = TRUE
-  ) +
-  scale_fill_manual(
-    values = pal,
-    na.value = "black",
-    # orden explícito de los grupos
-    breaks = c("Ammopelmatus_apterous",
-               "Stenopelmatus_apterous", 
-               "Stenopelmatus_macropterous",
-               "Stenopelmatus_micropterous",
-               "Outgroup"),
-    labels = c(Ammopelmatus_apterous = expression(bolditalic("A. apterous")),
-               Stenopelmatus_apterous = expression(bolditalic("S. apterous")),
-               Stenopelmatus_macropterous = expression(bolditalic("S. macropterous")),
-               Stenopelmatus_micropterous = expression(bolditalic("S. micropterous")),
-               Outgroup = expression(bold("Outgroup")))) +
-  guides(fill = guide_legend(
-    title = "Species",
-    # símbolo cuadrado, sin letra y un poco más pequeño para que el gap sea menor
-    override.aes = list(shape = 15, size = 4, label = NULL, colour = NA, stroke = 0),
-    label.hjust = 0, title.hjust = 0)) +
-  theme(
-    legend.position      = c(0.02, 0.98),
-    legend.justification = c("left", "top"),
-    legend.background    = element_rect(fill = "white", color = "white"),
-              # menos espacio entre key y texto
-    legend.title         = element_text(size = 10, face = "bold"),
-    legend.text          = element_text(size = 9, margin = margin(l = 0))
-  )
-```
-
--   📌 **Alinear y extender las etiquetas**
-
-```{r, message=FALSE, warning=FALSE, fig.width=8, fig.height=10, dpi=300}
-# pal: tu paleta por especie (ya definida antes)
-ml_p_adj +
-  geom_tiplab(
-    aes(fill = Species, label = label),  # fill por especie
-    color = "grey15",
-    geom = "label",                      # cajita detrás del texto
-    label.size = 0,                      # sin borde en la cajita
-    label.padding = unit(0.12, "lines"), # relleno interno de la cajita
-    size = 2.6,
-    offset = 0.003,
-    show.legend = TRUE,
-    align = TRUE,
-    linetype = "dotted", 
-    linesize = 0.3
   ) +
   scale_fill_manual(
     values = pal,

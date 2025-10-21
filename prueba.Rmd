@@ -1,0 +1,639 @@
+---
+title: "prueba"
+author: "Cristian Cervantes"
+date: "2025-10-03"
+output: html_document
+---
+
+ml_p
+
+```{r, message=FALSE, warning=FALSE, fig.width=8, fig.height=10, dpi=300}
+## Paquetes
+library(tidyverse)
+library(ggtree)
+library(treeio)
+library(ape)
+
+# Archivo ML (NEWICK)
+f_raxml <- "docs/raxml_cox1_Stenopelmatus.tre"
+
+# Lectura con ape
+ml_phylo <- read.tree(f_raxml)
+
+# geom_tiplab() agregra nombres de terminales
+# size controla el tamaño del texto
+ml_p <- ggtree(ml_phylo) 
+
+df_stenopelmatus <- read.csv("docs/stenopelmatus.csv") %>%
+    rename(label = Sample) # renombrar las columna Sample por label
+
+#Unir árbol + informacion extra 
+ml_p <- ml_p %<+% df_stenopelmatus
+
+# Transforma en un data.frame
+ml_df <- ml_p$data
+
+# obtener el numero de terminales
+ntips_s <- ml_df %>%
+    filter(isTip == "TRUE") %>%
+    nrow()
+
+# Rango en X (distancia/tiempo)
+# xr → te dice de dónde a dónde llega el árbol en horizontal.
+xr <- range(ml_df$x, na.rm = TRUE)
+
+# Rango en Y (posición de tips/nodos)
+# yr → te da el número mínimo y máximo de posiciones verticales (básicamente cuántos tips).
+yr <- range(ml_df$y, na.rm = TRUE)
+
+# 5% de aire a izquierda/derecha
+pad_left  <- 0.05 * diff(xr)
+pad_right <- 0.05 * diff(xr)
+
+# Aire extra en X (2% del rango) para no cortar etiquetas
+pad_x <- 0.05 * diff(xr)
+
+# Paleta por categoría funcional (ajústala si quieres)
+pal <- c(
+  "Stenopelmatus_apterous"     = "#56ae6c",
+  "Stenopelmatus_micropterous" = "#a24f99",
+  "Stenopelmatus_macropterous" = "#af953c",
+  "Ammopelmatus_apterous"     = "#6971c9",
+  "Outgroup"        = "#ba4a4f"
+)
+
+
+reg_lvls   <- levels(as.factor(ml_df$Region))
+
+col_vals <- setNames(
+  hcl.colors(length(reg_lvls), palette = "Dark 3"),
+  reg_lvls
+)
+
+ml_p_adj <- ml_p + 
+  geom_treescale(y = -3.5, width = 0.02) + # escala sustituciones por sitio.
+  scale_x_continuous(limits = c(xr[1] - pad_x, xr[2] + pad_x),
+                     expand = c(0, 0)) +   # Limites exactos sin padding automático
+  scale_y_continuous(limits = c(-5, ntips_s + 3),
+                     expand = c(0, 0)) +
+  coord_cartesian(clip = "off") +          # Permitir etiquetas largas fuera del panel
+  theme(plot.margin = margin(5.5, 25, 5.5, 5.5)) + # Más aire a la derecha
+  # Negro: >80
+  geom_point2(aes(subset = !isTip & as.numeric(label) > 80),
+              size = 2.5, shape = 16, color = "black") +
+  # Gris: 50–80
+  geom_point2(aes(subset = !isTip & as.numeric(label) >= 50 & as.numeric(label) <= 80),
+              size = 2.5, shape = 16, color = "grey40") +
+  # Blanco: <50
+  geom_point2(aes(subset = !isTip & as.numeric(label) < 50),
+              size = 2.5, shape = 21, fill = "white", color = "black") 
+
+
+ levels(factor(ml_df$Color))
+
+ mat[mat == "" | mat == "NA"] <- NA
+ 
+# Dibujar heatmap con colores exactamente como en la matriz (HEX)
+gheatmap(ml_p, mat, font.size=3, 
+        colnames_angle=-45, hjust=0) +
+    scale_fill_manual(breaks=c("naranja", "negro",  "rojo"  ), 
+        values=c("darkorange", "grey2", "firebrick"), name="Color", na.value = "grey95")
+```
+
+```{r, message=FALSE, warning=FALSE, fig.width=8, fig.height=10, dpi=300}
+
+## Paquetes
+library(tidyverse)
+library(ggtree)
+library(treeio)
+library(ape)
+
+# Archivo ML (NEWICK)
+f_raxml <- "docs/raxml_cox1_Stenopelmatus.tre"
+
+# Lectura con ape
+ml_phylo <- read.tree(f_raxml)
+
+# geom_tiplab() agregra nombres de terminales
+# size controla el tamaño del texto
+ml_p <- ggtree(ml_phylo) 
+
+df_stenopelmatus <- read.csv("docs/stenopelmatus.csv") %>%
+    rename(label = Sample) # renombrar las columna Sample por label
+
+#Unir árbol + informacion extra 
+ml_p <- ml_p %<+% df_stenopelmatus
+
+# Transforma en un data.frame
+ml_df <- ml_p$data
+
+library(ggimage)
+library(stringr)
+library(dplyr)
+
+# 1) Detectar la columna de "alas" automáticamente
+candidatas <- names(ml_p$data)[str_detect(names(ml_p$data),
+                                          regex("wing|alas?|aladas?", ignore_case = TRUE))]
+col_w <- if (length(candidatas)) candidatas[1] else NA_character_
+
+if (is.na(col_w)) {
+  stop("No encuentro ninguna columna que parezca indicar alas. Revisa names(ml_p$data).")
+}
+
+# 2) Crear vector lógico has_wings a partir de esa columna (numérico, lógico o texto)
+v <- ml_p$data[[col_w]]
+has_wings_vec <- if (is.logical(v)) {
+  v
+} else if (is.numeric(v)) {
+  v > 0
+} else {
+  tolower(as.character(v)) %in% c("si","sí","yes","true","present","presente","con","with")
+}
+
+ml_p$data$has_wings <- has_wings_vec
+
+# 3) Preparar los puntos con icono (mueve 2% a la derecha para que no tape el texto)
+xr <- range(ml_p$data$x, na.rm = TRUE)
+dx <- diff(xr)
+
+df_wings <- ml_p$data %>%
+  filter(isTip, !is.na(has_wings), has_wings) %>%
+  mutate(x = x + dx*0.02,
+         image = "docs/wings.png")   # tu icono
+
+# 4) Graficar
+p_wings <- ml_p +
+  ggimage::geom_image(data = df_wings,
+                      aes(x = 0.25, y = y, image = image),
+                      size = 0.02, color = "grey16", offset = 0.03) +
+  coord_cartesian(clip = "off")
+
+p_wings
+
+ mat[mat == "" | mat == "NA"] <- NA
+ 
+# Dibujar heatmap con colores exactamente como en la matriz (HEX)
+gheatmap(p_wings, mat, font.size=3, 
+        colnames_angle=-45, hjust=0) +
+    scale_fill_manual(breaks=c("naranja", "negro",  "rojo"  ), 
+        values=c("darkorange", "grey2", "firebrick"), name="Color", na.value = "grey95")
+
+
+
+```
+
+prueba 3
+
+```{r, message=FALSE, warning=FALSE, fig.width=8, fig.height=10, dpi=300}
+
+library(tidyverse)
+library(ggtree)
+library(treeio)
+library(ape)
+
+# Archivo ML (NEWICK)
+f_raxml <- "docs/raxml_cox1_Stenopelmatus.tre"
+
+# Lectura con ape
+ml_phylo <- read.tree(f_raxml)
+
+# geom_tiplab() agregra nombres de terminales
+# size controla el tamaño del texto
+ml_p <- ggtree(ml_phylo) 
+
+
+ml_df <- ml_p$data
+
+df_stenopelmatus <- read.csv("../docs/stenopelmatus.csv") %>%
+    rename(label = Sample) # renombrar las columna Sample por label
+
+ml_p <- ml_p %<+% df_stenopelmatus
+
+# Transforma en un data.frame
+ml_df <- ml_p$data
+
+# Rango en X (distancia/tiempo)
+# xr → te dice de dónde a dónde llega el árbol en horizontal.
+xr <- range(ml_df$x, na.rm = TRUE)
+
+# Rango en Y (posición de tips/nodos)
+# yr → te da el número mínimo y máximo de posiciones verticales (básicamente cuántos tips).
+yr <- range(ml_df$y, na.rm = TRUE)
+
+# 5% de aire a izquierda/derecha
+pad_left  <- 0.05 * diff(xr)
+pad_right <- 0.05 * diff(xr)
+
+
+library(ggimage)
+library(stringr)
+library(dplyr)
+
+# 1) Detectar la columna de "alas" automáticamente
+candidatas <- names(ml_p$data)[str_detect(names(ml_p$data),
+                                          regex("wing|alas?|aladas?", ignore_case = TRUE))]
+col_w <- if (length(candidatas)) candidatas[1] else NA_character_
+
+if (is.na(col_w)) {
+  stop("No encuentro ninguna columna que parezca indicar alas. Revisa names(ml_p$data).")
+}
+
+# 2) Crear vector lógico has_wings a partir de esa columna (numérico, lógico o texto)
+v <- ml_p$data[[col_w]]
+has_wings_vec <- if (is.logical(v)) {
+  v
+} else if (is.numeric(v)) {
+  v > 0
+} else {
+  tolower(as.character(v)) %in% c("si","sí","yes","true","present","presente","con","with")
+}
+
+ml_p$data$has_wings <- has_wings_vec
+
+# 3) Preparar los puntos con icono (mueve 2% a la derecha para que no tape el texto)
+xr <- range(ml_p$data$x, na.rm = TRUE)
+dx <- diff(xr)
+
+df_wings <- ml_p$data %>%
+  filter(isTip, !is.na(has_wings), has_wings) %>%
+  mutate(x = x + dx*0.02,
+         image = "docs/wings.png")   
+
+draw_key_wings <- function(data, params, size){
+  img <- magick::image_read("docs/wings.png")
+  col <- if (!is.null(data$colour)) data$colour[1] else "#CD661D"
+  alp <- if (!is.null(data$alpha))  data$alpha[1]  else 1
+  img <- ggimage:::color_image(img, col, alp)
+  grid::rasterGrob(as.raster(img), width = unit(1,"npc"), height = unit(1,"npc"))
+}
+
+
+ml_p_adj <- ml_p +
+  geom_treescale(y = -3.5, width = 0.02) + # escala sustituciones por sitio.
+  scale_x_continuous(limits = c(xr[1] - pad_x, xr[2] + pad_x),
+                     expand = c(0, 0)) +   # Limites exactos sin padding automático
+  scale_y_continuous(limits = c(-5, ntips_s + 3),
+                     expand = c(0, 0)) +
+  coord_cartesian(clip = "off") +          # Permitir etiquetas largas fuera del panel
+  theme(plot.margin = margin(5.5, 25, 5.5, 5.5)) + # Más aire a la derecha
+  # Negro: >80
+  geom_point2(aes(subset = !isTip & as.numeric(label) > 80),
+              size = 2.5, shape = 16, color = "black") +
+  # Gris: 50–80
+  geom_point2(aes(subset = !isTip & as.numeric(label) >= 50 & as.numeric(label) <= 80),
+              size = 2.5, shape = 16, color = "grey40") +
+  # Blanco: <50
+  geom_point2(aes(subset = !isTip & as.numeric(label) < 50),
+              size = 2.5, shape = 21, fill = "white", color = "black") +
+  geom_tiplab(
+    aes(fill = Species, label = label),  # fill por especie
+    color = "grey15",
+    geom = "label",                      # cajita detrás del texto
+    label.size = 0,                      # sin borde en la cajita
+    label.padding = unit(0.12, "lines"), # relleno interno de la cajita
+    size = 2.6,
+    offset = 0.003,
+    show.legend = TRUE
+  ) +
+  scale_fill_manual(
+    values = pal,
+    na.value = "black",
+    # orden explícito de los grupos
+    breaks = c("Ammopelmatus_apterous",
+               "Stenopelmatus_apterous", 
+               "Stenopelmatus_macropterous",
+               "Stenopelmatus_micropterous",
+               "Outgroup"),
+    labels = c(Ammopelmatus_apterous = expression(bolditalic("A. apterous")),
+               Stenopelmatus_apterous = expression(bolditalic("S. apterous")),
+               Stenopelmatus_macropterous = expression(bolditalic("S. macropterous")),
+               Stenopelmatus_micropterous = expression(bolditalic("S. micropterous")),
+               Outgroup = expression(bold("Outgroup")))) +
+  guides(fill = guide_legend(
+    title = "Species",
+    # símbolo cuadrado, sin letra y un poco más pequeño para que el gap sea menor
+    override.aes = list(shape = 15, size = 4, label = NULL, colour = NA, stroke = 0),
+    label.hjust = 0, title.hjust = 0)) +
+  theme(
+    legend.position      = c(0.02, 0.98),
+    legend.justification = c("left", "top"),
+    legend.background    = element_rect(fill = "white", color = "white"),
+              # menos espacio entre key y texto
+    legend.title         = element_text(size = 10, face = "bold"),
+    legend.text          = element_text(size = 9, margin = margin(l = 0))
+  ) +
+  ggimage::geom_image(
+    data = df_wings,
+    aes(x = x, y = y, image = image, colour = has_wings),  # <- mapear colour
+    size = 0.02, nudge_x = 0.025,
+    key_glyph = draw_key_wings,
+    show.legend = TRUE
+  ) +
+  scale_colour_manual(
+    name   = "Wings",
+    values = c("TRUE" = "#CD661D"),
+    drop   = FALSE
+  ) +
+     guides(
+    colour = guide_legend(
+      title = "Wings",
+      override.aes = list(size = 0)  # <- quita la “a”
+    )
+  )
+
+ml_p_adj 
+
+```
+
+ml_p +
+
+geom_tiplab(size = 2.8, offset = off\*1.5) +
+
+ggimage::geom_image(
+
+data = df_w, aes(x = x, y = y), image = icon_wings,
+
+size = 0.05, inherit.aes = FALSE, show.legend = FALSE
+
+)
+
+```{r, message=FALSE, warning=FALSE, fig.width=8, fig.height=10, dpi=300}
+
+library(tidyverse)
+library(ggtree)
+library(treeio)
+library(ape)
+
+# Archivo ML (NEWICK)
+f_raxml <- "docs/raxml_cox1_Stenopelmatus.tre"
+
+# Lectura con ape
+ml_phylo <- read.tree(f_raxml)
+
+# geom_tiplab() agregra nombres de terminales
+# size controla el tamaño del texto
+ml_p <- ggtree(ml_phylo) 
+
+
+ml_df <- ml_p$data
+
+df_stenopelmatus <- read.csv("../docs/stenopelmatus.csv") %>%
+    rename(label = Sample) # renombrar las columna Sample por label
+
+ml_p <- ml_p %<+% df_stenopelmatus
+
+# Transforma en un data.frame
+ml_df <- ml_p$data
+
+# Rango en X (distancia/tiempo)
+# xr → te dice de dónde a dónde llega el árbol en horizontal.
+xr <- range(ml_df$x, na.rm = TRUE)
+
+# Rango en Y (posición de tips/nodos)
+# yr → te da el número mínimo y máximo de posiciones verticales (básicamente cuántos tips).
+yr <- range(ml_df$y, na.rm = TRUE)
+
+# 5% de aire a izquierda/derecha
+pad_left  <- 0.05 * diff(xr)
+pad_right <- 0.05 * diff(xr)
+
+
+library(ggimage)
+library(stringr)
+library(dplyr)
+
+# 1) Detectar la columna de "alas" automáticamente
+candidatas <- names(ml_p$data)[str_detect(names(ml_p$data),
+                                          regex("wing|alas?|aladas?", ignore_case = TRUE))]
+col_w <- if (length(candidatas)) candidatas[1] else NA_character_
+
+if (is.na(col_w)) {
+  stop("No encuentro ninguna columna que parezca indicar alas. Revisa names(ml_p$data).")
+}
+
+# 2) Crear vector lógico has_wings a partir de esa columna (numérico, lógico o texto)
+v <- ml_p$data[[col_w]]
+has_wings_vec <- if (is.logical(v)) {
+  v
+} else if (is.numeric(v)) {
+  v > 0
+} else {
+  tolower(as.character(v)) %in% c("si","sí","yes","true","present","presente","con","with")
+}
+
+ml_p$data$has_wings <- has_wings_vec
+
+# 3) Preparar los puntos con icono (mueve 2% a la derecha para que no tape el texto)
+xr <- range(ml_p$data$x, na.rm = TRUE)
+dx <- diff(xr)
+
+df_wings <- ml_p$data %>%
+  filter(isTip, !is.na(has_wings), has_wings) %>%
+  mutate(x = x + dx*0.02,
+         image = "docs/wings.png")   
+
+draw_key_wings <- function(data, params, size){
+  img <- magick::image_read("docs/wings.png")
+  col <- if (!is.null(data$colour)) data$colour[1] else "#CD661D"
+  alp <- if (!is.null(data$alpha))  data$alpha[1]  else 1
+  img <- ggimage:::color_image(img, col, alp)
+  grid::rasterGrob(as.raster(img), width = unit(1,"npc"), height = unit(1,"npc"))
+}
+
+
+ml_p_adj <- ml_p +
+  geom_treescale(y = -3.5, width = 0.02) + # escala sustituciones por sitio.
+  scale_x_continuous(limits = c(xr[1] - (pad_x + 0.1), xr[2] + pad_x + .5),
+                     expand = c(0, 0)) +   # Limites exactos sin padding automático
+  scale_y_continuous(limits = c(-5, ntips_s + 3),
+                     expand = c(0, 0)) +
+  coord_cartesian(clip = "off") +          # Permitir etiquetas largas fuera del panel
+  theme(plot.margin = margin(5.5, 25, 5.5, 5.5)) + # Más aire a la derecha
+  # Negro: >80
+  geom_point2(aes(subset = !isTip & as.numeric(label) > 80),
+              size = 2.5, shape = 16, color = "black") +
+  # Gris: 50–80
+  geom_point2(aes(subset = !isTip & as.numeric(label) >= 50 & as.numeric(label) <= 80),
+              size = 2.5, shape = 16, color = "grey40") +
+  # Blanco: <50
+  geom_point2(aes(subset = !isTip & as.numeric(label) < 50),
+              size = 2.5, shape = 21, fill = "white", color = "black") +
+  geom_tiplab(
+    aes(fill = Species, label = label),  # fill por especie
+    color = "grey15",
+    geom = "label",                      # cajita detrás del texto
+    label.size = 0,                      # sin borde en la cajita
+    label.padding = unit(0.12, "lines"), # relleno interno de la cajita
+    size = 2.6,
+    offset = 0.003,
+    show.legend = TRUE,
+    align = TRUE,
+    linetype = "dotted", 
+    linesize = 0.3
+  ) +
+  scale_fill_manual(
+    values = pal,
+    na.value = "black",
+    # orden explícito de los grupos
+    breaks = c("Ammopelmatus_apterous",
+               "Stenopelmatus_apterous", 
+               "Stenopelmatus_macropterous",
+               "Stenopelmatus_micropterous",
+               "Outgroup"),
+    labels = c(Ammopelmatus_apterous = expression(bolditalic("A. apterous")),
+               Stenopelmatus_apterous = expression(bolditalic("S. apterous")),
+               Stenopelmatus_macropterous = expression(bolditalic("S. macropterous")),
+               Stenopelmatus_micropterous = expression(bolditalic("S. micropterous")),
+               Outgroup = expression(bold("Outgroup")))) +
+  guides(fill = guide_legend(
+    title = "Species",
+    # símbolo cuadrado, sin letra y un poco más pequeño para que el gap sea menor
+    override.aes = list(shape = 15, size = 4, label = NULL, colour = NA, stroke = 0),
+    label.hjust = 0, title.hjust = 0)) +
+  theme(
+    legend.position      = c(0.02, 0.98),
+    legend.justification = c("left", "top"),
+    legend.background    = element_rect(fill = "white", color = "white"),
+              # menos espacio entre key y texto
+    legend.title         = element_text(size = 10, face = "bold"),
+    legend.text          = element_text(size = 9, margin = margin(l = 0))
+  ) +
+  ggimage::geom_image(
+    data = df_wings,
+    aes(x = 0.25, y = y, image = image, colour = has_wings),  # <- mapear colour
+    size = 0.02, nudge_x = 0.025,
+    key_glyph = draw_key_wings,
+    show.legend = TRUE
+  ) +
+  scale_colour_manual(
+    name   = "Wings",
+    values = c("TRUE" = "#CD661D"),
+    drop   = FALSE
+  ) +
+     guides(
+    colour = guide_legend(
+      title = "Wings",
+      override.aes = list(size = 0)  # <- quita la “a”
+    )
+  )
+
+ml_p_adj
+
+gheatmap(ml_p_adj, mat, font.size=3, 
+        colnames_angle=-45, hjust=0) +
+    scale_fill_manual(breaks=c("naranja", "negro",  "rojo"  ), 
+        values=c("darkorange", "grey2", "firebrick"), name="Color", na.value = "grey95")
+
+```
+nuevo 
+```{r, message=FALSE, warning=FALSE, fig.width=8, fig.height=10, dpi=300}
+library(ggnewscale)
+
+order_codes <- c(
+  "CR",  # Costa Rica
+  "G",   # Guatemala
+  "CH",  # Chiapas Highlands
+  "SMS", # Sierra Madre del Sur
+  "PL",  # Pacific Lowlands
+  "V",   # Veracruzan
+  "TVB", # Transmexican Volcanic Belt
+  "SMO", # Sierra Madre Oriental
+  "CD",  # Chihuahuan Desert
+  "S",   # Sonoran
+  "BC",  # Baja Californian
+  "USA"  # United States
+)
+# Si prefieres Baja California antes de Sonora, intercambia "S" y "BC".
+
+keep <- intersect(order_codes, colnames(mat))
+mat  <- mat[, keep, drop = FALSE]
+
+# --- tu plot base con Species y Wings (como ya lo tienes) ---
+p_base <- ml_p +
+  geom_treescale(y = -3.5, width = 0.02) + # escala sustituciones por sitio.
+  scale_x_continuous(limits = c(xr[1] - (pad_x + 0.03), xr[2] + pad_x + 0.34),
+                     expand = c(0, 0)) +   # Limites exactos sin padding automático
+  scale_y_continuous(limits = c(-5, ntips_s + 3),
+                     expand = c(0, 0)) +
+  coord_cartesian(clip = "off") +          # Permitir etiquetas largas fuera del panel
+  theme(plot.margin = margin(5.5, 25, 5.5, 5.5)) + # Más aire a la derecha
+  # Negro: >80
+  geom_point2(aes(subset = !isTip & as.numeric(label) > 80),
+              size = 2.5, shape = 16, color = "black") +
+  # Gris: 50–80
+  geom_point2(aes(subset = !isTip & as.numeric(label) >= 50 & as.numeric(label) <= 80),
+              size = 2.5, shape = 16, color = "grey40") +
+  # Blanco: <50
+  geom_point2(aes(subset = !isTip & as.numeric(label) < 50),
+              size = 2.5, shape = 21, fill = "white", color = "black") +
+  geom_tiplab(
+    aes(fill = Species, label = label),
+    color = "grey15", geom = "label", label.size = 0,
+    label.padding = unit(0.12, "lines"), size = 2.6,
+    offset = 0.003, show.legend = TRUE, align = TRUE,
+    linetype = "dotted", linesize = 0.3
+  ) +
+  scale_fill_manual(
+    name = "Species",
+    values = pal,
+    breaks = c("Ammopelmatus_apterous",
+               "Stenopelmatus_apterous",
+               "Stenopelmatus_macropterous",
+               "Stenopelmatus_micropterous",
+               "Outgroup"),
+    labels = c(Ammopelmatus_apterous = expression(bolditalic("A. apterous")),
+               Stenopelmatus_apterous = expression(bolditalic("S. apterous")),
+               Stenopelmatus_macropterous = expression(bolditalic("S. macropterous")),
+               Stenopelmatus_micropterous = expression(bolditalic("S. micropterous")),
+               Outgroup = expression(bold("Outgroup"))),
+    guide = guide_legend(
+      order = 1,
+      override.aes = list(shape = 15, size = 4, label = NULL, colour = NA, stroke = 0)
+    )
+  ) +
+  ggimage::geom_image(
+    data = df_wings,
+    aes(x = 0.25, y = y, image = image, colour = has_wings),  # <- mapear colour
+    size = 0.02, nudge_x = 0.025,
+    key_glyph = draw_key_wings,
+    show.legend = TRUE
+  ) +
+  # ... tus puntos de soporte y las alitas (colour = has_wings) ...
+  scale_colour_manual(
+    name = "Wings",
+    values = c("TRUE" = "#CD661D"),
+    guide  = guide_legend(order = 3,
+    label.theme = element_text(face = "bold", margin = margin(l = 6)), # ← separa el texto
+    label.hjust = 0,
+    override.aes = list(size = 0))
+  )
+
+# --- reinicia la escala de fill y agrega el heatmap ---
+p_hm <- p_base +
+  ggnewscale::new_scale_fill()
+
+p_hm <- gheatmap(
+  p_hm, mat, font.size = 3,
+  colnames_angle = -90, offset = 0.05, family = "bold"
+) +
+  scale_fill_manual(
+    name   = "Color",
+    breaks = c("naranja","negro","rojo"),
+    values = c(naranja = "darkorange", negro = "grey20", rojo = "firebrick"),
+    na.value = "grey95",
+    na.translate = FALSE,          # quita el cuadro "NA" de la leyenda
+    guide = guide_legend(order = 2,
+                         label.theme = element_text(face = "bold", margin = margin(l = 6)), 
+                         keywidth = unit(0.7, "lines"))
+  ) +
+  # re-aplica la posición de leyendas al final para que no “salten”
+  theme(
+    legend.position      = c(0.02, 0.98),
+    legend.justification = c("left", "top"),
+    legend.background    = element_rect(fill = "white", color = "white"),
+    legend.title         = element_text(size = 10, face = "bold"),
+    legend.text          = element_text(size = 9, margin = margin(l = 0))
+  )
+
+p_hm
+```

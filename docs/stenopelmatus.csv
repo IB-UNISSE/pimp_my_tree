@@ -1,98 +1,98 @@
-Sample,Lat,Long,Species,text
-CNIN3620,15.649,-92.809,Stenopelmatus_micropterous,40: S. sp. aff. chiapas
-CNIN3621,15.649,-92.809,Stenopelmatus_micropterous,
-CNIN3624,15.722,-92.939,Stenopelmatus_macropterous,25: S. sartorianus
-CNIN3625,15.722,-92.939,Stenopelmatus_macropterous,
-CNIN3626,15.722,-92.939,Stenopelmatus_macropterous,
-CNIN3630,19.631,-97.009,Stenopelmatus_apterous,
-CNIN3631,19.617,-97.017,Stenopelmatus_apterous,
-CNIN3632,19.617,-97.017,Stenopelmatus_apterous,20: S. sp.
-CNIN3638,18.861,-97.128,Stenopelmatus_macropterous,
-CNIN3640,16.664,-94.233,Stenopelmatus_micropterous,39: S. sp.
-CNIN3641,16.196,-96.536,Stenopelmatus_micropterous,38: S. sp. aff. piceiventris
-CNIN3642,19.013,-99.054,Stenopelmatus_apterous,12: S. sp. aff. talpa
-CNIN3643,19.013,-99.054,Stenopelmatus_apterous,
-CNIN3644,21.485,-99.172,Stenopelmatus_apterous,17: S. sp. aff. talpa
-CNIN3647,20.822,-99.582,Stenopelmatus_apterous,
-CNIN3648,20.822,-99.582,Stenopelmatus_apterous,
-CNIN3649,20.822,-99.582,Stenopelmatus_apterous,10: S. sp.
-CNIN3650,19.692,-98.843,Stenopelmatus_apterous,
-CNIN3651,18.98,-98.833,Stenopelmatus_apterous,14: S. sp. aff. talpa
-CNIN3657,19.457,-97.693,Stenopelmatus_apterous,4: S. sp.
-CNIN3662,19.909,-97.618,Stenopelmatus_apterous,19: S. sp. aff. talpa
-CNIN3663,15.213,-90.217,Stenopelmatus_apterous,29: S. sp.
-CNIN3664,15.213,-90.217,Stenopelmatus_apterous,
-CNIN3667,19.307,-99.175,Stenopelmatus_apterous,
-CNIN3668,19.34,-99.171,Stenopelmatus_apterous,
-CNIN3737,19.572,-101.14,Stenopelmatus_apterous,15: S. sp. aff. talpa
-CNIN3738,19.698,-101.138,Stenopelmatus_apterous,
-CNIN3739,19.698,-101.138,Stenopelmatus_apterous,2: S. sp.
-CNIN3740,19.81,-101.797,Stenopelmatus_apterous,
-CNIN3742,19.54,-101.609,Stenopelmatus_apterous,
-CNIN3913,16.196,-96.536,Stenopelmatus_micropterous,
-CNIN3916,19.32,-99.194,Stenopelmatus_apterous,13: S. sp. aff. talpa
-CNIN3926,19.671,-100.278,Stenopelmatus_apterous,
-CNIN3927,19.671,-100.278,Stenopelmatus_apterous,6: S. sp.
-CNIN3929,18.072,-96.966,Stenopelmatus_apterous,
-CNIN3930,18.072,-96.966,Stenopelmatus_apterous,
-CNIN3971,19.557,-101.138,Stenopelmatus_apterous,3: S. sp.
-CNIN3974,16.147,-93.597,Stenopelmatus_macropterous,
-CNIN3976,16.147,-93.597,Stenopelmatus_macropterous,
-CNIN3977,16.147,-93.597,Stenopelmatus_macropterous,
-CNIN3978,16.345,-93.923,Stenopelmatus_macropterous,
-CNIN3979,16.345,-93.923,Stenopelmatus_macropterous,
-CNIN3980,16.756,-92.682,Stenopelmatus_apterous,
-CNIN3981,16.756,-92.682,Stenopelmatus_apterous,28: S. sp.
-CNIN3983,20.636,-98.628,Stenopelmatus_apterous,18: S. typhops
-CNIN3984,19.671,-100.278,Stenopelmatus_apterous,
-CNIN3985,18.883,-97.001,Stenopelmatus_macropterous,
-CNIN3986,19.032,-96.955,Stenopelmatus_macropterous,
-CNIN4129,19.032,-96.955,Stenopelmatus_macropterous,
-CNIN4130,19.065,-98.682,Stenopelmatus_apterous,5: S. sp.
-CNIN4139,20.735,-99.375,Stenopelmatus_apterous,
-CNIN4142,20.866,-99.214,Stenopelmatus_apterous,
-CNIN4143,20.866,-99.214,Stenopelmatus_apterous,
-CNIN4147,20.866,-99.214,Stenopelmatus_apterous,8: S. sp. aff. zimapan
-CNIN4148,20.843,-99.225,Stenopelmatus_apterous,9: S. sp. aff. zimapan
-CNIN4160,15.059,-89.93,Stenopelmatus_apterous,
-CNIN4161,14.549,-90.865,Stenopelmatus_apterous,
-CNIN4212,14.549,-90.865,Stenopelmatus_apterous,
-CNIN4213,14.549,-90.865,Stenopelmatus_apterous,31: S. sp.
-CNIN4215,16.196,-96.536,Stenopelmatus_micropterous,
-CNIN4216,17.323,-96.446,Stenopelmatus_micropterous,37: S. piceiventris
-CNIN4217,17.44,-96.509,Stenopelmatus_micropterous,
-CNIN4218,18.846,-97.116,Stenopelmatus_macropterous,22: S. sartorianus
-CNIN4265,10.3,-84.805,Stenopelmatus_macropterous,27: S. sartorianus
-CNIN4266,10.3,-84.805,Stenopelmatus_macropterous,
-CNIN4269,18.084,-96.984,Stenopelmatus_apterous,21: S. sp.
-CNIN4270,19.043,-96.949,Stenopelmatus_macropterous,23: S. sartorianus
-CNIN4319,17.315,-96.448,Stenopelmatus_micropterous,
-CNIN4320,15.837,-93.097,Stenopelmatus_macropterous,
-CNIN4322,16.372,-93.916,Stenopelmatus_macropterous,24: S. sartorianus
-CNIN4350,20.949,-99.212,Stenopelmatus_apterous,16: S. talpa
-EF030130,33.979,-117.403,Ammopelmatus_apterous,32: A. mahogani
-EF030150,33.318,-117.469,Ammopelmatus_apterous,
-EF030182,33.412,-118.435,Ammopelmatus_apterous,35: A. sp. nov. Santa Catalina
-F1796,18.883,-97.001,Stenopelmatus_macropterous,
-EF030183,27.588,-113.051,Ammopelmatus_apterous,36: A. sp. nov. San Francisco Peak
-F2182,19.612,-103.573,Stenopelmatus_apterous,
-F2183,19.612,-103.573,Stenopelmatus_apterous,
-F2230,20.735,-99.375,Stenopelmatus_apterous,
-F2231,20.735,-99.375,Stenopelmatus_apterous,7: S. zimapan
-F2237,20.735,-99.375,Stenopelmatus_apterous,
-F2239,20.735,-99.375,Stenopelmatus_apterous,
-F2240,20.735,-99.375,Stenopelmatus_apterous,
-F2292,19.605,-103.577,Stenopelmatus_apterous,
-F2341,19.605,-103.577,Stenopelmatus_apterous,
-F2342,19.605,-103.577,Stenopelmatus_apterous,
-F2343,19.605,-103.577,Stenopelmatus_apterous,1: S. faulkneri
-F2441,20.136,-98.68,Stenopelmatus_apterous,11: S. mineraldelmonte
-F2442,20.136,-98.68,Stenopelmatus_apterous,
-F2451,20.136,-98.68,Stenopelmatus_apterous,
-F2452,20.136,-98.68,Stenopelmatus_apterous,
-EF030186,32.539,-116.051,Ammopelmatus_apterous,33: A. sp. nov. La Rumorosa
-UVG3,14.942,-91.876,Stenopelmatus_macropterous,26: S. sartorianus
-EF030189,33.374,-117.437,Ammopelmatus_apterous,34: A. sp. nov. Winchester
-NC028063,NA,NA,Outgroup,Henicus brevimucronatus
-KY296452,NA,NA,Outgroup,Pteranabropsis carnarius
-KY364002,NA,NA,Outgroup,Apteranabropsis sp.
+Sample,Lat,Long,Species,Text,Color,Presencia_alas,Region
+CNIN3620,15.649,-92.809,Stenopelmatus_micropterous,40: S. sp. aff. chiapas,negro,no,Mexico: Chiapas Highlands province
+CNIN3621,15.649,-92.809,Stenopelmatus_micropterous,NA,negro,no,Mexico: Chiapas Highlands province
+CNIN3624,15.722,-92.939,Stenopelmatus_macropterous,25: S. sartorianus,naranja,si,Mexico: Chiapas Highlands province
+CNIN3625,15.722,-92.939,Stenopelmatus_macropterous,NA,naranja,si,Mexico: Chiapas Highlands province
+CNIN3626,15.722,-92.939,Stenopelmatus_macropterous,NA,naranja,si,Mexico: Chiapas Highlands province
+CNIN3630,19.631,-97.009,Stenopelmatus_apterous,NA,rojo,no,Mexico: Transmexican Volcanic Belt province
+CNIN3631,19.617,-97.017,Stenopelmatus_apterous,NA,negro,no,Mexico: Transmexican Volcanic Belt province
+CNIN3632,19.617,-97.017,Stenopelmatus_apterous,20: S. sp.,negro,no,Mexico: Transmexican Volcanic Belt province
+CNIN3638,18.861,-97.128,Stenopelmatus_macropterous,NA,negro,no,Mexico: Sierra Madre del Sur province
+CNIN3640,16.664,-94.233,Stenopelmatus_micropterous,39: S. sp.,negro,no,Mexico: Chiapas Highlands province
+CNIN3641,16.196,-96.536,Stenopelmatus_micropterous,38: S. sp. aff. piceiventris,rojo,si,Mexico: Sierra Madre del Sur province
+CNIN3642,19.013,-99.054,Stenopelmatus_apterous,12: S. sp. aff. talpa,negro,no,Mexico: Transmexican Volcanic Belt province
+CNIN3643,19.013,-99.054,Stenopelmatus_apterous,NA,negro,no,Mexico: Transmexican Volcanic Belt province
+CNIN3644,21.485,-99.172,Stenopelmatus_apterous,17: S. sp. aff. talpa,rojo,no,Mexico: Sierra Madre Oriental province
+CNIN3647,20.822,-99.582,Stenopelmatus_apterous,NA,negro,no,Mexico: Sierra Madre Oriental province
+CNIN3648,20.822,-99.582,Stenopelmatus_apterous,NA,negro,no,Mexico: Sierra Madre Oriental province
+CNIN3649,20.822,-99.582,Stenopelmatus_apterous,10: S. sp.,negro,no,Mexico: Sierra Madre Oriental province
+CNIN3650,19.692,-98.843,Stenopelmatus_apterous,NA,negro,no,Mexico: Transmexican Volcanic Belt province
+CNIN3651,18.98,-98.833,Stenopelmatus_apterous,14: S. sp. aff. talpa,rojo,no,Mexico: Transmexican Volcanic Belt province
+CNIN3657,19.457,-97.693,Stenopelmatus_apterous,4: S. sp.,negro,no,Mexico: Transmexican Volcanic Belt province
+CNIN3662,19.909,-97.618,Stenopelmatus_apterous,19: S. sp. aff. talpa,rojo,no,Mexico: Transmexican Volcanic Belt province
+CNIN3663,15.213,-90.217,Stenopelmatus_apterous,29: S. sp.,negro,no,Guatemala
+CNIN3664,15.213,-90.217,Stenopelmatus_apterous,NA,negro,no,Guatemala
+CNIN3667,19.307,-99.175,Stenopelmatus_apterous,NA,rojo,no,Mexico: Transmexican Volcanic Belt province
+CNIN3668,19.34,-99.171,Stenopelmatus_apterous,NA,negro,no,Mexico: Transmexican Volcanic Belt province
+CNIN3737,19.572,-101.14,Stenopelmatus_apterous,15: S. sp. aff. talpa,rojo,no,Mexico: Transmexican Volcanic Belt province
+CNIN3738,19.698,-101.138,Stenopelmatus_apterous,NA,negro,no,Mexico: Chihuahuan Desert province
+CNIN3739,19.698,-101.138,Stenopelmatus_apterous,2: S. sp.,negro,no,Mexico: Chihuahuan Desert province
+CNIN3740,19.81,-101.797,Stenopelmatus_apterous,NA,negro,no,Mexico: Transmexican Volcanic Belt province
+CNIN3742,19.54,-101.609,Stenopelmatus_apterous,NA,negro,no,Mexico: Transmexican Volcanic Belt province
+CNIN3913,16.196,-96.536,Stenopelmatus_micropterous,NA,rojo,si,Mexico: Sierra Madre del Sur province
+CNIN3916,19.32,-99.194,Stenopelmatus_apterous,13: S. sp. aff. talpa,rojo,no,Mexico: Transmexican Volcanic Belt province
+CNIN3926,19.671,-100.278,Stenopelmatus_apterous,NA,rojo,no,Mexico: Transmexican Volcanic Belt province
+CNIN3927,19.671,-100.278,Stenopelmatus_apterous,6: S. sp.,rojo,no,Mexico: Transmexican Volcanic Belt province
+CNIN3929,18.072,-96.966,Stenopelmatus_apterous,NA,rojo,no,Mexico: Sierra Madre del Sur province
+CNIN3930,18.072,-96.966,Stenopelmatus_apterous,NA,rojo,no,Mexico: Sierra Madre del Sur province
+CNIN3971,19.557,-101.138,Stenopelmatus_apterous,3: S. sp.,negro,no,Mexico: Transmexican Volcanic Belt province
+CNIN3974,16.147,-93.597,Stenopelmatus_macropterous,NA,naranja,si,Mexico: Chiapas Highlands province
+CNIN3976,16.147,-93.597,Stenopelmatus_macropterous,NA,naranja,si,Mexico: Chiapas Highlands province
+CNIN3977,16.147,-93.597,Stenopelmatus_macropterous,NA,naranja,si,Mexico: Chiapas Highlands province
+CNIN3978,16.345,-93.923,Stenopelmatus_macropterous,NA,naranja,si,Mexico: Pacific Lowlands province
+CNIN3979,16.345,-93.923,Stenopelmatus_macropterous,NA,naranja,si,Mexico: Pacific Lowlands province
+CNIN3980,16.756,-92.682,Stenopelmatus_apterous,NA,negro,no,Mexico: Chiapas Highlands province
+CNIN3981,16.756,-92.682,Stenopelmatus_apterous,28: S. sp.,negro,no,Mexico: Chiapas Highlands province
+CNIN3983,20.636,-98.628,Stenopelmatus_apterous,18: S. typhops,naranja,si,Mexico: Sierra Madre Oriental province
+CNIN3984,19.671,-100.278,Stenopelmatus_apterous,NA,rojo,no,Mexico: Transmexican Volcanic Belt province
+CNIN3985,18.883,-97.001,Stenopelmatus_macropterous,NA,naranja,si,Mexico: Veracruzan province
+CNIN3986,19.032,-96.955,Stenopelmatus_macropterous,NA,naranja,si,Mexico: Sierra Madre del Sur province
+CNIN4129,19.032,-96.955,Stenopelmatus_macropterous,NA,naranja,si,Mexico: Sierra Madre del Sur province
+CNIN4130,19.065,-98.682,Stenopelmatus_apterous,5: S. sp.,negro,no,Mexico: Transmexican Volcanic Belt province
+CNIN4139,20.735,-99.375,Stenopelmatus_apterous,NA,negro,no,Mexico: Chihuahuan Desert province
+CNIN4142,20.866,-99.214,Stenopelmatus_apterous,NA,negro,no,Mexico: Sierra Madre Oriental province
+CNIN4143,20.866,-99.214,Stenopelmatus_apterous,NA,negro,no,Mexico: Sierra Madre Oriental province
+CNIN4147,20.866,-99.214,Stenopelmatus_apterous,8: S. sp. aff. zimapan,negro,no,Mexico: Sierra Madre Oriental province
+CNIN4148,20.843,-99.225,Stenopelmatus_apterous,9: S. sp. aff. zimapan,negro,no,Mexico: Sierra Madre Oriental province
+CNIN4160,15.059,-89.93,Stenopelmatus_apterous,NA,rojo,no,Guatemala
+CNIN4161,14.549,-90.865,Stenopelmatus_apterous,NA,negro,no,Guatemala
+CNIN4212,14.549,-90.865,Stenopelmatus_apterous,NA,negro,no,Guatemala
+CNIN4213,14.549,-90.865,Stenopelmatus_apterous,31: S. sp.,negro,no,Guatemala
+CNIN4215,16.196,-96.536,Stenopelmatus_micropterous,NA,rojo,si,Mexico: Sierra Madre del Sur province
+CNIN4216,17.323,-96.446,Stenopelmatus_micropterous,37: S. piceiventris,rojo,si,Mexico: Sierra Madre del Sur province
+CNIN4217,17.44,-96.509,Stenopelmatus_micropterous,NA,rojo,si,Mexico: Sierra Madre del Sur province
+CNIN4218,18.846,-97.116,Stenopelmatus_macropterous,22: S. sartorianus,naranja,si,Mexico: Sierra Madre del Sur province
+CNIN4265,10.3,-84.805,Stenopelmatus_macropterous,27: S. sartorianus,naranja,si,Costa Rica
+CNIN4266,10.3,-84.805,Stenopelmatus_macropterous,NA,naranja,si,Costa Rica
+CNIN4269,18.084,-96.984,Stenopelmatus_apterous,21: S. sp.,rojo,no,Mexico: Sierra Madre del Sur province
+CNIN4270,19.043,-96.949,Stenopelmatus_macropterous,23: S. sartorianus,naranja,si,Mexico: Transmexican Volcanic Belt province
+CNIN4319,17.315,-96.448,Stenopelmatus_micropterous,NA,rojo,si,Mexico: Sierra Madre del Sur province
+CNIN4320,15.837,-93.097,Stenopelmatus_macropterous,NA,naranja,si,Mexico: Chiapas Highlands province
+CNIN4322,16.372,-93.916,Stenopelmatus_macropterous,24: S. sartorianus,naranja,si,Mexico: Chiapas Highlands province
+CNIN4350,20.949,-99.212,Stenopelmatus_apterous,16: S. talpa,rojo,no,Mexico: Sierra Madre Oriental province
+EF030130,33.979,-117.403,Ammopelmatus_apterous,32: A. mahogani,naranja,no,United States of America
+EF030150,33.318,-117.469,Ammopelmatus_apterous,NA,naranja,no,United States of America
+EF030182,33.412,-118.435,Ammopelmatus_apterous,35: A. sp. nov. Santa Catalina,naranja,no,United States of America
+F1796,18.883,-97.001,Stenopelmatus_macropterous,NA,naranja,no,Mexico: Veracruzan province
+EF030183,27.588,-113.051,Ammopelmatus_apterous,36: A. sp. nov. San Francisco Peak,naranja,no,Mexico: Baja Californian province
+F2182,19.612,-103.573,Stenopelmatus_apterous,NA,naranja,no,Mexico: Transmexican Volcanic Belt province
+F2183,19.612,-103.573,Stenopelmatus_apterous,NA,naranja,no,Mexico: Transmexican Volcanic Belt province
+F2230,20.735,-99.375,Stenopelmatus_apterous,NA,naranja,no,Mexico: Chihuahuan Desert province
+F2231,20.735,-99.375,Stenopelmatus_apterous,7: S. zimapan,naranja,no,Mexico: Chihuahuan Desert province
+F2237,20.735,-99.375,Stenopelmatus_apterous,NA,naranja,no,Mexico: Chihuahuan Desert province
+F2239,20.735,-99.375,Stenopelmatus_apterous,NA,naranja,no,Mexico: Chihuahuan Desert province
+F2240,20.735,-99.375,Stenopelmatus_apterous,NA,naranja,no,Mexico: Chihuahuan Desert province
+F2292,19.605,-103.577,Stenopelmatus_apterous,NA,naranja,no,Mexico: Transmexican Volcanic Belt province
+F2341,19.605,-103.577,Stenopelmatus_apterous,NA,naranja,no,Mexico: Transmexican Volcanic Belt province
+F2342,19.605,-103.577,Stenopelmatus_apterous,NA,naranja,no,Mexico: Transmexican Volcanic Belt province
+F2343,19.605,-103.577,Stenopelmatus_apterous,1: S. faulkneri,naranja,no,Mexico: Transmexican Volcanic Belt province
+F2441,20.136,-98.68,Stenopelmatus_apterous,11: S. mineraldelmonte,naranja,no,Mexico: Sierra Madre Oriental province
+F2442,20.136,-98.68,Stenopelmatus_apterous,NA,naranja,no,Mexico: Sierra Madre Oriental province
+F2451,20.136,-98.68,Stenopelmatus_apterous,NA,naranja,no,Mexico: Sierra Madre Oriental province
+F2452,20.136,-98.68,Stenopelmatus_apterous,NA,naranja,no,Mexico: Sierra Madre Oriental province
+EF030186,32.539,-116.051,Ammopelmatus_apterous,33: A. sp. nov. La Rumorosa,naranja,no,Mexico: Sonoran province
+UVG3,14.942,-91.876,Stenopelmatus_macropterous,26: S. sartorianus,naranja,no,Guatemala
+EF030189,33.374,-117.437,Ammopelmatus_apterous,34: A. sp. nov. Winchester,naranja,no,United States of America
+NC028063,NA,NA,Outgroup,Henicus brevimucronatus,NA,NA,NA
+KY296452,NA,NA,Outgroup,Pteranabropsis carnarius,NA,NA,NA
+KY364002,NA,NA,Outgroup,Apteranabropsis sp.,NA,NA,NA

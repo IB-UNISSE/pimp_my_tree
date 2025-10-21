@@ -193,12 +193,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/exportacion.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Exportación</span></a>
+  <a href="../chapters/add_data.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Árboles con datos</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/datacion.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Filogenias datadas</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/exportacion.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Exportación</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -270,7 +275,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Documentar con texto y <strong>generar figuras/tablas</strong> automáticamente.</p></li>
 <li><p>Exportar reportes <strong>HTML/PDF/Word</strong>.</p></li>
 <li><p><strong>Controlar tamaño y calidad (DPI)</strong> de las imágenes <strong>desde cada chunk</strong>.</p></li>
-<li><p>Cargar los paquetes necesarios: <code>tidyverse</code>, <code>ape</code>, <code>ggtree</code>, <code>treeio</code>.</p></li>
 </ul>
 </section>
 </section>
@@ -324,6 +328,8 @@ pero durante el desarrollo conviene dejarlos visibles para depurar.</p></li>
 Tamaño del lienzo en pulgadas. 1″ = 25.4 mm</p></li>
 <li><p><strong><code>dpi=300</code></strong><br>
 Resolución, 300 dpi es estándar de impresión</p></li>
+<li><p><strong><code>echo = FALSE</code></strong> <em>(opcional, por si la quieres usar)</em><br>
+Oculta el <strong>código</strong> del chunk y muestra solo la salida/figuras.</p></li>
 </ul>
 
 

@@ -1,6 +1,8 @@
 project:
   type: book
   output-dir: _book
+  resources:
+    - files/**    
 
 book:
   title: "TUNÉAME MI ÁRBOL"
@@ -22,8 +24,9 @@ book:
     - chapters/importacion.qmd
     - chapters/visualizacion.qmd
     - chapters/manipulacion.qmd
-    - chapters/exportacion.qmd
+    - chapters/add_data.qmd
     - chapters/datacion.qmd
+    - chapters/exportacion.qmd
     - chapters/ejercicios.qmd
     - chapters/literatura.qmd
 

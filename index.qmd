@@ -32,11 +32,13 @@ install.packages(c(
   # Esenciales y filogenia
   "tidyverse","ape","phytools","tidytree",
   # Figuras y anotación
-  "patchwork","gridExtra","ggrepel","ggtext","ggnewscale",
+  "patchwork","gridExtra","ggrepel","ggtext","ggnewscale","ggimage",
   # Tiempo geológico
   "deeptime",
   # Exportación alta calidad
-  "ragg","svglite","Cairo","systemfonts","textshaping"
+  "ragg","svglite","Cairo","systemfonts","textshaping",
+  # Utilidades
+  "magick","here"
 ))
 ```
 
@@ -48,3 +50,15 @@ if (!require("BiocManager", quietly = TRUE))
 
 BiocManager::install(c("ggtree", "treeio"))
 ```
+
+## 🧪 Datos para el taller
+
+Descargar los datos que utilizaremos durante el taller.
+
+| Archivo | Descripción | Descargar |
+|----|----|----|
+| `raxml_cox1_Stenopelmatus.tre` | Árbol ML (RAxML) | <a href="files/raxml_cox1_Stenopelmatus.tre" download>📥 Descargar</a> |
+| `stenopelmatus.csv` | Metadatos y etiquetas | <a href="files/stenopelmatus.csv" download>📥 Descargar</a> |
+| `Beast_Stenopelmatinae_cox1.tre` | Árbol BEAST | <a href="files/Beast_Stenopelmatinae_cox1.tre" download>📥 Descargar</a> |
+| `matriz_WW_NW_regiones_colorES.csv` | Matriz regiones + colores | <a href="files/matriz_WW_NW_regiones_colorES.csv" download>📥 Descargar</a> |
+| `wings.png` | Ícono/imagen de alas | <a href="files/wings.png" download>📥 Descargar</a> |
